@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated runtime logs & intermediate exports
+logs/
+output/*.json
+output/*.csv
+
+# Keep final verified three-domain release sample outputs
+!output/postman_com_20261223_150943.json
+!output/postman_com_20261223_150943.csv
+!output/supabase_com_20261223_151114.json
+!output/supabase_com_20261223_151114.csv
+!output/vapi_ai_20261223_151223.json
+!output/vapi_ai_20261223_151223.csv
+!output/batch_summary_20261223_151223.json
+!output/batch_summary_20261223_151223.csv
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db

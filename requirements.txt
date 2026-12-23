@@ -1,0 +1,11 @@
+playwright
+beautifulsoup4
+lxml
+pydantic
+openai
+python-dotenv
+tenacity
+tavily-python
+httpx
+pytest
+tiktoken

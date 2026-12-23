@@ -1,0 +1,256 @@
+{
+    "input_domain": "supabase.com",
+    "company_intelligence": {
+        "company_name": "Supabase",
+        "company_overview": "Supabase provides a fully managed Postgres development platform that includes database, authentication, storage, real-time sync, auto‑generated REST APIs and serverless functions. It enables developers and enterprises to build, scale and secure applications quickly without managing underlying infrastructure.",
+        "industry": "Backend-as-a-Service (BaaS)",
+        "target_audience": [
+            "Software developers building web and mobile applications",
+            "Enterprises needing scalable and secure backend infrastructure",
+            "Financial services companies requiring compliant data platforms",
+            "AI agent builders and developers of autonomous agent workloads"
+        ],
+        "leadership": [
+            {
+                "name": "Tracy Lane",
+                "role": "General Counsel of Supabase, Inc.",
+                "linkedin_url": null,
+                "source_url": "https://supabase.com/contact-us",
+                "evidence": "Tracy Lane, General Counsel of Supabase, Inc., serves in that role.",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            },
+            {
+                "name": "Jakob Steinn",
+                "role": "Co-founder & Tech Lead",
+                "linkedin_url": null,
+                "source_url": "https://supabase.com/contact-us",
+                "evidence": "Jakob Steinn Co-founder & Tech Lead",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            },
+            {
+                "name": "Ant Wilson",
+                "role": "Co-Founder & CTO",
+                "linkedin_url": "https://uk.linkedin.com/in/ant-wilson-46179937",
+                "source_url": "https://uk.linkedin.com/in/ant-wilson-46179937",
+                "evidence": "# Ant Wilson\nHeadline: Co-Founder & CTO at Supabase",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            }
+        ],
+        "unverified_leadership_candidates": [
+            {
+                "name": "Rory Wilding",
+                "role": "Coo/cco",
+                "linkedin_url": null,
+                "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                "evidence": "- Rory Wilding, Coo/cco",
+                "evidence_tier": "MEDIUM",
+                "verification_status": "unverified"
+            },
+            {
+                "name": "Scott Buxton",
+                "role": "Chief Financial Officer",
+                "linkedin_url": null,
+                "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                "evidence": "Scott Buxton, Chief Financial Officer",
+                "evidence_tier": "MEDIUM",
+                "verification_status": "unverified"
+            },
+            {
+                "name": "Bil Harmer",
+                "role": "CISO",
+                "linkedin_url": null,
+                "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                "evidence": "Bil Harmer, CISO",
+                "evidence_tier": "MEDIUM",
+                "verification_status": "unverified"
+            }
+        ],
+        "contact_points": [
+            "legal@supabase.com",
+            "privacy@supabase.com",
+            "abuse@supabase.com",
+            "security@supabase.com",
+            "help-events@supabase.com",
+            "support@supabase.com"
+        ],
+        "data_confidence_score": 1.0,
+        "score_breakdown": {
+            "company_name": {
+                "present": true,
+                "weight": 0.15,
+                "score": 1.0
+            },
+            "company_overview": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0
+            },
+            "target_audience": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0
+            },
+            "leadership": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0,
+                "verified_count": 3
+            },
+            "contact_points": {
+                "present": true,
+                "weight": 0.15,
+                "score": 1.0
+            },
+            "evidence_quality": {
+                "present": true,
+                "weight": 0.1,
+                "score": 1.0,
+                "has_verified_leader_evidence": true,
+                "evidence_sources_count": 15
+            }
+        },
+        "scoring_basis": "field_completeness_not_factual_accuracy"
+    },
+    "web_enrichment": {
+        "search_performed": true,
+        "leadership_candidates_accepted": 1,
+        "leadership_candidates_unverified": 4,
+        "leadership_candidates_rejected": 2,
+        "contacts_added": 1,
+        "contact_sources": [
+            {
+                "email": "support@supabase.com",
+                "source_url": "https://supabase.com/support-policy"
+            }
+        ],
+        "evidence_sources_count": 15,
+        "evidence": [
+            {
+                "category": "leadership",
+                "source_url": "https://legalclarity.org/who-owns-supabase-founders-investors-structure",
+                "source_title": "Who Owns Supabase? Founders, Investors & Structure - LegalClarity",
+                "source_score": 0.83815056
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://corpdigest.com/compare/mongodb-vs-supabase/leadership-and-history",
+                "source_title": "MongoDB vs Supabase: CEOs, Founders & Company History",
+                "source_score": 0.8352148486969675
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://fundraisingfox.com/companies/supabase",
+                "source_title": "Supabase — Investors & Founders | Fundraising Fox",
+                "source_score": 0.8023170668005619
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                "source_title": "Supabase",
+                "source_score": 0.79865770384663
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://dealroom.co/companies/supabase",
+                "source_title": "Supabase — Unicorn company profile | Dealroom",
+                "source_score": 0.798457169588056
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/company/supabase",
+                "source_title": "Supabase - LinkedIn",
+                "source_score": 0.79182106
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/paulcopplestone",
+                "source_title": "Paul Copplestone - CEO @ supabase.com. Go to ... - LinkedIn",
+                "source_score": 0.7853057800957528
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://uk.linkedin.com/in/ant-wilson-46179937",
+                "source_title": "Ant Wilson - Co-Founder & CTO at Supabase - LinkedIn",
+                "source_score": 0.767577696342734
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://theorg.com/org/supabase/teams/site-reliability-engineering",
+                "source_title": "Supabase",
+                "source_score": 0.7292320725243023
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://theorg.com/org/supabase/teams/data-engineering",
+                "source_title": "Supabase",
+                "source_score": 0.7251236797318057
+            },
+            {
+                "category": "contact",
+                "source_url": "https://supabase.com/support-policy",
+                "source_title": "Support Policy",
+                "source_score": 0.40809983
+            },
+            {
+                "category": "contact",
+                "source_url": "https://supabase.com/contact/sales",
+                "source_title": "Contact Sales & Request a Demo | Supabase",
+                "source_score": 0.37591183610996454
+            },
+            {
+                "category": "contact",
+                "source_url": "https://supabase.com/contact-us",
+                "source_title": "Contact Us | Supabase",
+                "source_score": 0.3640596957025644
+            },
+            {
+                "category": "contact",
+                "source_url": "https://supabase.com/pricing",
+                "source_title": "Pricing & Fees | Supabase",
+                "source_score": 0.2918609503343578
+            },
+            {
+                "category": "contact",
+                "source_url": "https://forms.supabase.com/enterprise",
+                "source_title": "Enterprise Contact Form",
+                "source_score": 0.28780450708192556
+            }
+        ],
+        "errors": []
+    },
+    "usage": {
+        "prompt_tokens": 8669,
+        "completion_tokens": 2778,
+        "total_tokens": 11447,
+        "estimated_cost_usd": null,
+        "calls": [
+            {
+                "stage": "company_extraction",
+                "prompt_tokens": 4641,
+                "completion_tokens": 801,
+                "total_tokens": 5442,
+                "model": "openai/gpt-oss-120b"
+            },
+            {
+                "stage": "leadership_verification",
+                "prompt_tokens": 4028,
+                "completion_tokens": 1977,
+                "total_tokens": 6005,
+                "model": "openai/gpt-oss-120b"
+            }
+        ]
+    },
+    "crawl_summary": {
+        "pages_attempted": 10,
+        "pages_successful": 10,
+        "pages_failed": 0,
+        "failed_page_details": []
+    },
+    "pages_attempted": 10,
+    "pages_successful": 10,
+    "pages_failed": 0,
+    "failed_page_details": []
+}

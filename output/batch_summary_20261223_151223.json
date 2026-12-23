@@ -1,0 +1,732 @@
+{
+    "timestamp_utc": "2026-12-23T15:12:23.864168+00:00",
+    "total_domains": 3,
+    "successful": 3,
+    "failed": 0,
+    "results": [
+        {
+            "domain": "postman.com",
+            "status": "success",
+            "data": {
+                "input_domain": "postman.com",
+                "company_intelligence": {
+                    "company_name": "Postman",
+                    "company_overview": "Postman provides an API platform that enables developers and organizations to design, test, document, monitor, and govern APIs throughout the lifecycle. The platform adds AI‑native features to help teams build, secure, and scale APIs faster with higher accuracy.",
+                    "industry": "API management",
+                    "target_audience": [
+                        "Software developers building APIs",
+                        "Product and engineering teams that design, test, and monitor APIs",
+                        "Enterprises seeking API governance and security"
+                    ],
+                    "leadership": [
+                        {
+                            "name": "Abhinav Asthana",
+                            "role": "CEO and co-founder",
+                            "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
+                            "source_url": "https://www.linkedin.com/in/abhinavasthana",
+                            "evidence": "Abhinav Asthana\nHeadline: CEO and Founder at Postman",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        },
+                        {
+                            "name": "Abhijit Kane",
+                            "role": "Product Architect/Co-Founder",
+                            "linkedin_url": null,
+                            "source_url": "https://www.postman.com/company/press-media/",
+                            "evidence": "Product Architect/Co-Founder",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        },
+                        {
+                            "name": "Ankit Sobti",
+                            "role": "Co-Founder and CTO",
+                            "linkedin_url": "https://www.linkedin.com/in/ankit-sobti",
+                            "source_url": "https://www.linkedin.com/in/ankit-sobti",
+                            "evidence": "Ankit Sobti\nHeadline: Co-Founder and CTO, Postman",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        }
+                    ],
+                    "unverified_leadership_candidates": [
+                        {
+                            "name": "Zac Auger",
+                            "role": "Chief Revenue Officer",
+                            "linkedin_url": null,
+                            "source_url": "https://theorg.com/org/postman/teams/security-engineering",
+                            "evidence": "Zac Auger, Chief Revenue Officer (cro)",
+                            "evidence_tier": "MEDIUM",
+                            "verification_status": "unverified"
+                        }
+                    ],
+                    "contact_points": [
+                        "info@postman.com",
+                        "info-jp@postman.com",
+                        "accommodations@postman.com",
+                        "help@postman.com"
+                    ],
+                    "data_confidence_score": 1.0,
+                    "score_breakdown": {
+                        "company_name": {
+                            "present": true,
+                            "weight": 0.15,
+                            "score": 1.0
+                        },
+                        "company_overview": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0
+                        },
+                        "target_audience": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0
+                        },
+                        "leadership": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0,
+                            "verified_count": 3
+                        },
+                        "contact_points": {
+                            "present": true,
+                            "weight": 0.15,
+                            "score": 1.0
+                        },
+                        "evidence_quality": {
+                            "present": true,
+                            "weight": 0.1,
+                            "score": 1.0,
+                            "has_verified_leader_evidence": true,
+                            "evidence_sources_count": 15
+                        }
+                    },
+                    "scoring_basis": "field_completeness_not_factual_accuracy"
+                },
+                "web_enrichment": {
+                    "search_performed": true,
+                    "leadership_candidates_accepted": 2,
+                    "leadership_candidates_unverified": 1,
+                    "leadership_candidates_rejected": 1,
+                    "contacts_added": 0,
+                    "contact_sources": [],
+                    "evidence_sources_count": 15,
+                    "evidence": [
+                        {
+                            "category": "leadership",
+                            "source_url": "https://corpdigest.com/compare/cloudflare-vs-postman/leadership-and-history",
+                            "source_title": "Cloudflare vs Postman: CEOs, Founders & Company History",
+                            "source_score": 0.8454327
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://www.postman.com/about-postman",
+                            "source_title": "About Postman",
+                            "source_score": 0.8388136280447025
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://getlatka.com/companies/postman/team",
+                            "source_title": "Postman Revenue 2024: $313.1M Est., $433M Raised",
+                            "source_score": 0.8250372356324577
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://getlatka.com/companies/postman/vs/courier",
+                            "source_title": "Postman Revenue 2024: $313.1M Est., $433M Raised",
+                            "source_score": 0.8231443475657159
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://getlatka.com/companies/postman",
+                            "source_title": "Postman Revenue 2024: $313.1M Est., $433M Raised",
+                            "source_score": 0.8204178469494983
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/abhinavasthana",
+                            "source_title": "Abhinav Asthana - CEO and Founder at Postman - LinkedIn",
+                            "source_score": 0.7884203
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/ankit-sobti",
+                            "source_title": "Ankit Sobti - Co-Founder, Postman - LinkedIn",
+                            "source_score": 0.7659274699692492
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/jared-boynton",
+                            "source_title": "Jared B. - Applied Engineering Leader @ Postman - LinkedIn",
+                            "source_score": 0.7444685730113372
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.unifygtm.com/insights/executives/postman-ceo",
+                            "source_title": "Who is the CEO of Postman in 2026? Abhinav Asthana | Unify",
+                            "source_score": 0.733498413508008
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://theorg.com/org/postman/teams/security-engineering",
+                            "source_title": "Postman",
+                            "source_score": 0.6939609542200458
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://www.postman.com/company/contact-sales",
+                            "source_title": "Contact Our Sales Team & Get Started | Postman",
+                            "source_score": 0.53133094
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://www.postman.com/company/contact-sales?ref=premium-support-add-on",
+                            "source_title": "Contact Our Sales Team & Get Started | Postman",
+                            "source_score": 0.4993506625799773
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://www.postman.com/company/contact-us",
+                            "source_title": "Contact Us | Postman",
+                            "source_score": 0.4446379134840506
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://support.postman.com/hc/en-us/articles/115003356645-How-to-get-a-quote",
+                            "source_title": "How to get a quote – Postman",
+                            "source_score": 0.4420362445074576
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://academy.postman.com/page/contact-us-student-program-support",
+                            "source_title": "Contact us - Student Program Support",
+                            "source_score": 0.29940672268188084
+                        }
+                    ],
+                    "errors": []
+                },
+                "usage": {
+                    "prompt_tokens": 8677,
+                    "completion_tokens": 2896,
+                    "total_tokens": 11573,
+                    "estimated_cost_usd": null,
+                    "calls": [
+                        {
+                            "stage": "company_extraction",
+                            "prompt_tokens": 4562,
+                            "completion_tokens": 1293,
+                            "total_tokens": 5855,
+                            "model": "openai/gpt-oss-120b"
+                        },
+                        {
+                            "stage": "leadership_verification",
+                            "prompt_tokens": 4115,
+                            "completion_tokens": 1603,
+                            "total_tokens": 5718,
+                            "model": "openai/gpt-oss-120b"
+                        }
+                    ]
+                },
+                "crawl_summary": {
+                    "pages_attempted": 10,
+                    "pages_successful": 10,
+                    "pages_failed": 0,
+                    "failed_page_details": []
+                },
+                "pages_attempted": 10,
+                "pages_successful": 10,
+                "pages_failed": 0,
+                "failed_page_details": [],
+                "exported_files": {
+                    "json": "output\\postman_com_20261223_150943.json",
+                    "csv": "output\\postman_com_20261223_150943.csv"
+                }
+            }
+        },
+        {
+            "domain": "supabase.com",
+            "status": "success",
+            "data": {
+                "input_domain": "supabase.com",
+                "company_intelligence": {
+                    "company_name": "Supabase",
+                    "company_overview": "Supabase provides a fully managed Postgres development platform that includes database, authentication, storage, real-time sync, auto‑generated REST APIs and serverless functions. It enables developers and enterprises to build, scale and secure applications quickly without managing underlying infrastructure.",
+                    "industry": "Backend-as-a-Service (BaaS)",
+                    "target_audience": [
+                        "Software developers building web and mobile applications",
+                        "Enterprises needing scalable and secure backend infrastructure",
+                        "Financial services companies requiring compliant data platforms",
+                        "AI agent builders and developers of autonomous agent workloads"
+                    ],
+                    "leadership": [
+                        {
+                            "name": "Tracy Lane",
+                            "role": "General Counsel of Supabase, Inc.",
+                            "linkedin_url": null,
+                            "source_url": "https://supabase.com/contact-us",
+                            "evidence": "Tracy Lane, General Counsel of Supabase, Inc., serves in that role.",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        },
+                        {
+                            "name": "Jakob Steinn",
+                            "role": "Co-founder & Tech Lead",
+                            "linkedin_url": null,
+                            "source_url": "https://supabase.com/contact-us",
+                            "evidence": "Jakob Steinn Co-founder & Tech Lead",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        },
+                        {
+                            "name": "Ant Wilson",
+                            "role": "Co-Founder & CTO",
+                            "linkedin_url": "https://uk.linkedin.com/in/ant-wilson-46179937",
+                            "source_url": "https://uk.linkedin.com/in/ant-wilson-46179937",
+                            "evidence": "# Ant Wilson\nHeadline: Co-Founder & CTO at Supabase",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        }
+                    ],
+                    "unverified_leadership_candidates": [
+                        {
+                            "name": "Rory Wilding",
+                            "role": "Coo/cco",
+                            "linkedin_url": null,
+                            "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                            "evidence": "- Rory Wilding, Coo/cco",
+                            "evidence_tier": "MEDIUM",
+                            "verification_status": "unverified"
+                        },
+                        {
+                            "name": "Scott Buxton",
+                            "role": "Chief Financial Officer",
+                            "linkedin_url": null,
+                            "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                            "evidence": "Scott Buxton, Chief Financial Officer",
+                            "evidence_tier": "MEDIUM",
+                            "verification_status": "unverified"
+                        },
+                        {
+                            "name": "Bil Harmer",
+                            "role": "CISO",
+                            "linkedin_url": null,
+                            "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                            "evidence": "Bil Harmer, CISO",
+                            "evidence_tier": "MEDIUM",
+                            "verification_status": "unverified"
+                        }
+                    ],
+                    "contact_points": [
+                        "legal@supabase.com",
+                        "privacy@supabase.com",
+                        "abuse@supabase.com",
+                        "security@supabase.com",
+                        "help-events@supabase.com",
+                        "support@supabase.com"
+                    ],
+                    "data_confidence_score": 1.0,
+                    "score_breakdown": {
+                        "company_name": {
+                            "present": true,
+                            "weight": 0.15,
+                            "score": 1.0
+                        },
+                        "company_overview": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0
+                        },
+                        "target_audience": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0
+                        },
+                        "leadership": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0,
+                            "verified_count": 3
+                        },
+                        "contact_points": {
+                            "present": true,
+                            "weight": 0.15,
+                            "score": 1.0
+                        },
+                        "evidence_quality": {
+                            "present": true,
+                            "weight": 0.1,
+                            "score": 1.0,
+                            "has_verified_leader_evidence": true,
+                            "evidence_sources_count": 15
+                        }
+                    },
+                    "scoring_basis": "field_completeness_not_factual_accuracy"
+                },
+                "web_enrichment": {
+                    "search_performed": true,
+                    "leadership_candidates_accepted": 1,
+                    "leadership_candidates_unverified": 4,
+                    "leadership_candidates_rejected": 2,
+                    "contacts_added": 1,
+                    "contact_sources": [
+                        {
+                            "email": "support@supabase.com",
+                            "source_url": "https://supabase.com/support-policy"
+                        }
+                    ],
+                    "evidence_sources_count": 15,
+                    "evidence": [
+                        {
+                            "category": "leadership",
+                            "source_url": "https://legalclarity.org/who-owns-supabase-founders-investors-structure",
+                            "source_title": "Who Owns Supabase? Founders, Investors & Structure - LegalClarity",
+                            "source_score": 0.83815056
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://corpdigest.com/compare/mongodb-vs-supabase/leadership-and-history",
+                            "source_title": "MongoDB vs Supabase: CEOs, Founders & Company History",
+                            "source_score": 0.8352148486969675
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://fundraisingfox.com/companies/supabase",
+                            "source_title": "Supabase — Investors & Founders | Fundraising Fox",
+                            "source_score": 0.8023170668005619
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://theorg.com/org/supabase/teams/leadership-team",
+                            "source_title": "Supabase",
+                            "source_score": 0.79865770384663
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://dealroom.co/companies/supabase",
+                            "source_title": "Supabase — Unicorn company profile | Dealroom",
+                            "source_score": 0.798457169588056
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/company/supabase",
+                            "source_title": "Supabase - LinkedIn",
+                            "source_score": 0.79182106
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/paulcopplestone",
+                            "source_title": "Paul Copplestone - CEO @ supabase.com. Go to ... - LinkedIn",
+                            "source_score": 0.7853057800957528
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://uk.linkedin.com/in/ant-wilson-46179937",
+                            "source_title": "Ant Wilson - Co-Founder & CTO at Supabase - LinkedIn",
+                            "source_score": 0.767577696342734
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://theorg.com/org/supabase/teams/site-reliability-engineering",
+                            "source_title": "Supabase",
+                            "source_score": 0.7292320725243023
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://theorg.com/org/supabase/teams/data-engineering",
+                            "source_title": "Supabase",
+                            "source_score": 0.7251236797318057
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://supabase.com/support-policy",
+                            "source_title": "Support Policy",
+                            "source_score": 0.40809983
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://supabase.com/contact/sales",
+                            "source_title": "Contact Sales & Request a Demo | Supabase",
+                            "source_score": 0.37591183610996454
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://supabase.com/contact-us",
+                            "source_title": "Contact Us | Supabase",
+                            "source_score": 0.3640596957025644
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://supabase.com/pricing",
+                            "source_title": "Pricing & Fees | Supabase",
+                            "source_score": 0.2918609503343578
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://forms.supabase.com/enterprise",
+                            "source_title": "Enterprise Contact Form",
+                            "source_score": 0.28780450708192556
+                        }
+                    ],
+                    "errors": []
+                },
+                "usage": {
+                    "prompt_tokens": 8669,
+                    "completion_tokens": 2778,
+                    "total_tokens": 11447,
+                    "estimated_cost_usd": null,
+                    "calls": [
+                        {
+                            "stage": "company_extraction",
+                            "prompt_tokens": 4641,
+                            "completion_tokens": 801,
+                            "total_tokens": 5442,
+                            "model": "openai/gpt-oss-120b"
+                        },
+                        {
+                            "stage": "leadership_verification",
+                            "prompt_tokens": 4028,
+                            "completion_tokens": 1977,
+                            "total_tokens": 6005,
+                            "model": "openai/gpt-oss-120b"
+                        }
+                    ]
+                },
+                "crawl_summary": {
+                    "pages_attempted": 10,
+                    "pages_successful": 10,
+                    "pages_failed": 0,
+                    "failed_page_details": []
+                },
+                "pages_attempted": 10,
+                "pages_successful": 10,
+                "pages_failed": 0,
+                "failed_page_details": [],
+                "exported_files": {
+                    "json": "output\\supabase_com_20261223_151114.json",
+                    "csv": "output\\supabase_com_20261223_151114.csv"
+                }
+            }
+        },
+        {
+            "domain": "vapi.ai",
+            "status": "success",
+            "data": {
+                "input_domain": "vapi.ai",
+                "company_intelligence": {
+                    "company_name": "Vapi",
+                    "company_overview": "Vapi provides a platform that enables developers and businesses to build, deploy, and continuously improve voice AI agents. The service offers enterprise‑grade scalability, real‑time monitoring, and configurable integrations to enhance customer interactions.",
+                    "industry": "Voice AI",
+                    "target_audience": [
+                        "Enterprises and large organizations that need scalable voice AI for customer support and contact centers",
+                        "Developers and engineering teams building custom voice agents",
+                        "Product, CX, and operations teams seeking configurable voice interfaces"
+                    ],
+                    "leadership": [
+                        {
+                            "name": "Jordan D",
+                            "role": "Founder, CEO",
+                            "linkedin_url": "https://www.linkedin.com/in/jordandearsley",
+                            "source_url": "https://www.linkedin.com/in/jordandearsley",
+                            "evidence": "Jordan D\nHeadline: Co-Founder @ Superpowered (YC W21)\nCurrent role: Founder, CEO",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        },
+                        {
+                            "name": "Nikhil Gupta",
+                            "role": "Founder, CTO",
+                            "linkedin_url": "https://www.linkedin.com/in/nikhilro",
+                            "source_url": "https://www.linkedin.com/in/nikhilro",
+                            "evidence": "Nikhil Gupta\nHeadline: Co-Founder @ Superpowered (YC W21)\nCurrent role: Founder, CTO",
+                            "evidence_tier": "HIGH",
+                            "verification_status": "verified"
+                        }
+                    ],
+                    "unverified_leadership_candidates": [],
+                    "contact_points": [
+                        "support@vapi.ai"
+                    ],
+                    "data_confidence_score": 1.0,
+                    "score_breakdown": {
+                        "company_name": {
+                            "present": true,
+                            "weight": 0.15,
+                            "score": 1.0
+                        },
+                        "company_overview": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0
+                        },
+                        "target_audience": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0
+                        },
+                        "leadership": {
+                            "present": true,
+                            "weight": 0.2,
+                            "score": 1.0,
+                            "verified_count": 2
+                        },
+                        "contact_points": {
+                            "present": true,
+                            "weight": 0.15,
+                            "score": 1.0
+                        },
+                        "evidence_quality": {
+                            "present": true,
+                            "weight": 0.1,
+                            "score": 1.0,
+                            "has_verified_leader_evidence": true,
+                            "evidence_sources_count": 15
+                        }
+                    },
+                    "scoring_basis": "field_completeness_not_factual_accuracy"
+                },
+                "web_enrichment": {
+                    "search_performed": true,
+                    "leadership_candidates_accepted": 2,
+                    "leadership_candidates_unverified": 0,
+                    "leadership_candidates_rejected": 1,
+                    "contacts_added": 1,
+                    "contact_sources": [
+                        {
+                            "email": "support@vapi.ai",
+                            "source_url": "https://docs.vapi.ai/support"
+                        }
+                    ],
+                    "evidence_sources_count": 15,
+                    "evidence": [
+                        {
+                            "category": "leadership",
+                            "source_url": "https://research.crustdata.com/company/vapi",
+                            "source_title": "Vapi: org chart, alumni mafia and talent flow | Crustdata Research",
+                            "source_score": 0.8394709
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://theorg.com/org/vapi-ai/teams/executive-leadership",
+                            "source_title": "Vapi",
+                            "source_score": 0.7858005258356432
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://theorg.com/org/vapi-ai/teams/growth-strategy",
+                            "source_title": "Vapi",
+                            "source_score": 0.7825309800254994
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://theorg.com/org/vapi-ai/teams/product-management",
+                            "source_title": "Vapi",
+                            "source_score": 0.7794526466207861
+                        },
+                        {
+                            "category": "leadership",
+                            "source_url": "https://getlatka.com/companies/vapi.ai/vs/buddyboss.com",
+                            "source_title": "Vapi Revenue 2025: $8M, $500M Valuation",
+                            "source_score": 0.7725143072226124
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/jordandearsley",
+                            "source_title": "Jordan D. - Founder, CEO @ Vapi",
+                            "source_score": 0.7752647
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/nikhilro",
+                            "source_title": "Nikhil Gupta - Founder, CTO @ Vapi",
+                            "source_score": 0.7428044176308317
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/company/vapi-ai",
+                            "source_title": "Vapi | LinkedIn",
+                            "source_score": 0.7379596770831314
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/alextandy",
+                            "source_title": "Alex Tandy - Vapi",
+                            "source_score": 0.6902216297707994
+                        },
+                        {
+                            "category": "leadership_profiles",
+                            "source_url": "https://www.linkedin.com/in/trishenglish",
+                            "source_title": "Trish English (she / her) - Vapi",
+                            "source_score": 0.6864289743249284
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://vapi.ai/pricing",
+                            "source_title": "Vapi - Build Advanced Voice AI Agents",
+                            "source_score": 0.3826603599999999
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://docs.vapi.ai/support",
+                            "source_title": "Support | Vapi",
+                            "source_score": 0.36140560920947273
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://vapi.ai/community/m/1413223941006168178",
+                            "source_title": "Sales contact",
+                            "source_score": 0.32052258546719803
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://docs.vapi.ai/billing/pricing-and-success-packages.md",
+                            "source_title": "https://docs.vapi.ai/billing/pricing-and-success-packages.md",
+                            "source_score": 0.2800551876579799
+                        },
+                        {
+                            "category": "contact",
+                            "source_url": "https://vapi.ai/sales",
+                            "source_title": "Contact Sales - VAPI",
+                            "source_score": 0.27881333773643224
+                        }
+                    ],
+                    "errors": []
+                },
+                "usage": {
+                    "prompt_tokens": 7211,
+                    "completion_tokens": 1946,
+                    "total_tokens": 9157,
+                    "estimated_cost_usd": null,
+                    "calls": [
+                        {
+                            "stage": "company_extraction",
+                            "prompt_tokens": 3136,
+                            "completion_tokens": 825,
+                            "total_tokens": 3961,
+                            "model": "openai/gpt-oss-120b"
+                        },
+                        {
+                            "stage": "leadership_verification",
+                            "prompt_tokens": 4075,
+                            "completion_tokens": 1121,
+                            "total_tokens": 5196,
+                            "model": "openai/gpt-oss-120b"
+                        }
+                    ]
+                },
+                "crawl_summary": {
+                    "pages_attempted": 6,
+                    "pages_successful": 6,
+                    "pages_failed": 0,
+                    "failed_page_details": []
+                },
+                "pages_attempted": 6,
+                "pages_successful": 6,
+                "pages_failed": 0,
+                "failed_page_details": [],
+                "exported_files": {
+                    "json": "output\\vapi_ai_20261223_151223.json",
+                    "csv": "output\\vapi_ai_20261223_151223.csv"
+                }
+            }
+        }
+    ],
+    "batch_csv": "output\\batch_summary_20261223_151223.csv"
+}

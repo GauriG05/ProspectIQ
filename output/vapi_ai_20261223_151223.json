@@ -1,0 +1,213 @@
+{
+    "input_domain": "vapi.ai",
+    "company_intelligence": {
+        "company_name": "Vapi",
+        "company_overview": "Vapi provides a platform that enables developers and businesses to build, deploy, and continuously improve voice AI agents. The service offers enterprise‑grade scalability, real‑time monitoring, and configurable integrations to enhance customer interactions.",
+        "industry": "Voice AI",
+        "target_audience": [
+            "Enterprises and large organizations that need scalable voice AI for customer support and contact centers",
+            "Developers and engineering teams building custom voice agents",
+            "Product, CX, and operations teams seeking configurable voice interfaces"
+        ],
+        "leadership": [
+            {
+                "name": "Jordan D",
+                "role": "Founder, CEO",
+                "linkedin_url": "https://www.linkedin.com/in/jordandearsley",
+                "source_url": "https://www.linkedin.com/in/jordandearsley",
+                "evidence": "Jordan D\nHeadline: Co-Founder @ Superpowered (YC W21)\nCurrent role: Founder, CEO",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            },
+            {
+                "name": "Nikhil Gupta",
+                "role": "Founder, CTO",
+                "linkedin_url": "https://www.linkedin.com/in/nikhilro",
+                "source_url": "https://www.linkedin.com/in/nikhilro",
+                "evidence": "Nikhil Gupta\nHeadline: Co-Founder @ Superpowered (YC W21)\nCurrent role: Founder, CTO",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            }
+        ],
+        "unverified_leadership_candidates": [],
+        "contact_points": [
+            "support@vapi.ai"
+        ],
+        "data_confidence_score": 1.0,
+        "score_breakdown": {
+            "company_name": {
+                "present": true,
+                "weight": 0.15,
+                "score": 1.0
+            },
+            "company_overview": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0
+            },
+            "target_audience": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0
+            },
+            "leadership": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0,
+                "verified_count": 2
+            },
+            "contact_points": {
+                "present": true,
+                "weight": 0.15,
+                "score": 1.0
+            },
+            "evidence_quality": {
+                "present": true,
+                "weight": 0.1,
+                "score": 1.0,
+                "has_verified_leader_evidence": true,
+                "evidence_sources_count": 15
+            }
+        },
+        "scoring_basis": "field_completeness_not_factual_accuracy"
+    },
+    "web_enrichment": {
+        "search_performed": true,
+        "leadership_candidates_accepted": 2,
+        "leadership_candidates_unverified": 0,
+        "leadership_candidates_rejected": 1,
+        "contacts_added": 1,
+        "contact_sources": [
+            {
+                "email": "support@vapi.ai",
+                "source_url": "https://docs.vapi.ai/support"
+            }
+        ],
+        "evidence_sources_count": 15,
+        "evidence": [
+            {
+                "category": "leadership",
+                "source_url": "https://research.crustdata.com/company/vapi",
+                "source_title": "Vapi: org chart, alumni mafia and talent flow | Crustdata Research",
+                "source_score": 0.8394709
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://theorg.com/org/vapi-ai/teams/executive-leadership",
+                "source_title": "Vapi",
+                "source_score": 0.7858005258356432
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://theorg.com/org/vapi-ai/teams/growth-strategy",
+                "source_title": "Vapi",
+                "source_score": 0.7825309800254994
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://theorg.com/org/vapi-ai/teams/product-management",
+                "source_title": "Vapi",
+                "source_score": 0.7794526466207861
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://getlatka.com/companies/vapi.ai/vs/buddyboss.com",
+                "source_title": "Vapi Revenue 2025: $8M, $500M Valuation",
+                "source_score": 0.7725143072226124
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/jordandearsley",
+                "source_title": "Jordan D. - Founder, CEO @ Vapi",
+                "source_score": 0.7752647
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/nikhilro",
+                "source_title": "Nikhil Gupta - Founder, CTO @ Vapi",
+                "source_score": 0.7428044176308317
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/company/vapi-ai",
+                "source_title": "Vapi | LinkedIn",
+                "source_score": 0.7379596770831314
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/alextandy",
+                "source_title": "Alex Tandy - Vapi",
+                "source_score": 0.6902216297707994
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/trishenglish",
+                "source_title": "Trish English (she / her) - Vapi",
+                "source_score": 0.6864289743249284
+            },
+            {
+                "category": "contact",
+                "source_url": "https://vapi.ai/pricing",
+                "source_title": "Vapi - Build Advanced Voice AI Agents",
+                "source_score": 0.3826603599999999
+            },
+            {
+                "category": "contact",
+                "source_url": "https://docs.vapi.ai/support",
+                "source_title": "Support | Vapi",
+                "source_score": 0.36140560920947273
+            },
+            {
+                "category": "contact",
+                "source_url": "https://vapi.ai/community/m/1413223941006168178",
+                "source_title": "Sales contact",
+                "source_score": 0.32052258546719803
+            },
+            {
+                "category": "contact",
+                "source_url": "https://docs.vapi.ai/billing/pricing-and-success-packages.md",
+                "source_title": "https://docs.vapi.ai/billing/pricing-and-success-packages.md",
+                "source_score": 0.2800551876579799
+            },
+            {
+                "category": "contact",
+                "source_url": "https://vapi.ai/sales",
+                "source_title": "Contact Sales - VAPI",
+                "source_score": 0.27881333773643224
+            }
+        ],
+        "errors": []
+    },
+    "usage": {
+        "prompt_tokens": 7211,
+        "completion_tokens": 1946,
+        "total_tokens": 9157,
+        "estimated_cost_usd": null,
+        "calls": [
+            {
+                "stage": "company_extraction",
+                "prompt_tokens": 3136,
+                "completion_tokens": 825,
+                "total_tokens": 3961,
+                "model": "openai/gpt-oss-120b"
+            },
+            {
+                "stage": "leadership_verification",
+                "prompt_tokens": 4075,
+                "completion_tokens": 1121,
+                "total_tokens": 5196,
+                "model": "openai/gpt-oss-120b"
+            }
+        ]
+    },
+    "crawl_summary": {
+        "pages_attempted": 6,
+        "pages_successful": 6,
+        "pages_failed": 0,
+        "failed_page_details": []
+    },
+    "pages_attempted": 6,
+    "pages_successful": 6,
+    "pages_failed": 0,
+    "failed_page_details": []
+}

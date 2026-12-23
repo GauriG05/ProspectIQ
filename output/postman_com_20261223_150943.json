@@ -1,0 +1,230 @@
+{
+    "input_domain": "postman.com",
+    "company_intelligence": {
+        "company_name": "Postman",
+        "company_overview": "Postman provides an API platform that enables developers and organizations to design, test, document, monitor, and govern APIs throughout the lifecycle. The platform adds AI‑native features to help teams build, secure, and scale APIs faster with higher accuracy.",
+        "industry": "API management",
+        "target_audience": [
+            "Software developers building APIs",
+            "Product and engineering teams that design, test, and monitor APIs",
+            "Enterprises seeking API governance and security"
+        ],
+        "leadership": [
+            {
+                "name": "Abhinav Asthana",
+                "role": "CEO and co-founder",
+                "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
+                "source_url": "https://www.linkedin.com/in/abhinavasthana",
+                "evidence": "Abhinav Asthana\nHeadline: CEO and Founder at Postman",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            },
+            {
+                "name": "Abhijit Kane",
+                "role": "Product Architect/Co-Founder",
+                "linkedin_url": null,
+                "source_url": "https://www.postman.com/company/press-media/",
+                "evidence": "Product Architect/Co-Founder",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            },
+            {
+                "name": "Ankit Sobti",
+                "role": "Co-Founder and CTO",
+                "linkedin_url": "https://www.linkedin.com/in/ankit-sobti",
+                "source_url": "https://www.linkedin.com/in/ankit-sobti",
+                "evidence": "Ankit Sobti\nHeadline: Co-Founder and CTO, Postman",
+                "evidence_tier": "HIGH",
+                "verification_status": "verified"
+            }
+        ],
+        "unverified_leadership_candidates": [
+            {
+                "name": "Zac Auger",
+                "role": "Chief Revenue Officer",
+                "linkedin_url": null,
+                "source_url": "https://theorg.com/org/postman/teams/security-engineering",
+                "evidence": "Zac Auger, Chief Revenue Officer (cro)",
+                "evidence_tier": "MEDIUM",
+                "verification_status": "unverified"
+            }
+        ],
+        "contact_points": [
+            "info@postman.com",
+            "info-jp@postman.com",
+            "accommodations@postman.com",
+            "help@postman.com"
+        ],
+        "data_confidence_score": 1.0,
+        "score_breakdown": {
+            "company_name": {
+                "present": true,
+                "weight": 0.15,
+                "score": 1.0
+            },
+            "company_overview": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0
+            },
+            "target_audience": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0
+            },
+            "leadership": {
+                "present": true,
+                "weight": 0.2,
+                "score": 1.0,
+                "verified_count": 3
+            },
+            "contact_points": {
+                "present": true,
+                "weight": 0.15,
+                "score": 1.0
+            },
+            "evidence_quality": {
+                "present": true,
+                "weight": 0.1,
+                "score": 1.0,
+                "has_verified_leader_evidence": true,
+                "evidence_sources_count": 15
+            }
+        },
+        "scoring_basis": "field_completeness_not_factual_accuracy"
+    },
+    "web_enrichment": {
+        "search_performed": true,
+        "leadership_candidates_accepted": 2,
+        "leadership_candidates_unverified": 1,
+        "leadership_candidates_rejected": 1,
+        "contacts_added": 0,
+        "contact_sources": [],
+        "evidence_sources_count": 15,
+        "evidence": [
+            {
+                "category": "leadership",
+                "source_url": "https://corpdigest.com/compare/cloudflare-vs-postman/leadership-and-history",
+                "source_title": "Cloudflare vs Postman: CEOs, Founders & Company History",
+                "source_score": 0.8454327
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://www.postman.com/about-postman",
+                "source_title": "About Postman",
+                "source_score": 0.8388136280447025
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://getlatka.com/companies/postman/team",
+                "source_title": "Postman Revenue 2024: $313.1M Est., $433M Raised",
+                "source_score": 0.8250372356324577
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://getlatka.com/companies/postman/vs/courier",
+                "source_title": "Postman Revenue 2024: $313.1M Est., $433M Raised",
+                "source_score": 0.8231443475657159
+            },
+            {
+                "category": "leadership",
+                "source_url": "https://getlatka.com/companies/postman",
+                "source_title": "Postman Revenue 2024: $313.1M Est., $433M Raised",
+                "source_score": 0.8204178469494983
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/abhinavasthana",
+                "source_title": "Abhinav Asthana - CEO and Founder at Postman - LinkedIn",
+                "source_score": 0.7884203
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/ankit-sobti",
+                "source_title": "Ankit Sobti - Co-Founder, Postman - LinkedIn",
+                "source_score": 0.7659274699692492
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.linkedin.com/in/jared-boynton",
+                "source_title": "Jared B. - Applied Engineering Leader @ Postman - LinkedIn",
+                "source_score": 0.7444685730113372
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://www.unifygtm.com/insights/executives/postman-ceo",
+                "source_title": "Who is the CEO of Postman in 2026? Abhinav Asthana | Unify",
+                "source_score": 0.733498413508008
+            },
+            {
+                "category": "leadership_profiles",
+                "source_url": "https://theorg.com/org/postman/teams/security-engineering",
+                "source_title": "Postman",
+                "source_score": 0.6939609542200458
+            },
+            {
+                "category": "contact",
+                "source_url": "https://www.postman.com/company/contact-sales",
+                "source_title": "Contact Our Sales Team & Get Started | Postman",
+                "source_score": 0.53133094
+            },
+            {
+                "category": "contact",
+                "source_url": "https://www.postman.com/company/contact-sales?ref=premium-support-add-on",
+                "source_title": "Contact Our Sales Team & Get Started | Postman",
+                "source_score": 0.4993506625799773
+            },
+            {
+                "category": "contact",
+                "source_url": "https://www.postman.com/company/contact-us",
+                "source_title": "Contact Us | Postman",
+                "source_score": 0.4446379134840506
+            },
+            {
+                "category": "contact",
+                "source_url": "https://support.postman.com/hc/en-us/articles/115003356645-How-to-get-a-quote",
+                "source_title": "How to get a quote – Postman",
+                "source_score": 0.4420362445074576
+            },
+            {
+                "category": "contact",
+                "source_url": "https://academy.postman.com/page/contact-us-student-program-support",
+                "source_title": "Contact us - Student Program Support",
+                "source_score": 0.29940672268188084
+            }
+        ],
+        "errors": []
+    },
+    "usage": {
+        "prompt_tokens": 8677,
+        "completion_tokens": 2896,
+        "total_tokens": 11573,
+        "estimated_cost_usd": null,
+        "calls": [
+            {
+                "stage": "company_extraction",
+                "prompt_tokens": 4562,
+                "completion_tokens": 1293,
+                "total_tokens": 5855,
+                "model": "openai/gpt-oss-120b"
+            },
+            {
+                "stage": "leadership_verification",
+                "prompt_tokens": 4115,
+                "completion_tokens": 1603,
+                "total_tokens": 5718,
+                "model": "openai/gpt-oss-120b"
+            }
+        ]
+    },
+    "crawl_summary": {
+        "pages_attempted": 10,
+        "pages_successful": 10,
+        "pages_failed": 0,
+        "failed_page_details": []
+    },
+    "pages_attempted": 10,
+    "pages_successful": 10,
+    "pages_failed": 0,
+    "failed_page_details": []
+}
