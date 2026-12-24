@@ -1,6 +1,5 @@
 
-from typing import Any, Optional
-
+from typing import Any
 
 FIELD_WEIGHTS: dict[str, float] = {
     "company_name": 0.15,
@@ -40,7 +39,7 @@ def _get_verified_leaders(company_data: dict[str, Any]) -> list[dict[str, Any]]:
 
 def calculate_confidence_score(
     company_data: dict[str, Any],
-    web_enrichment: Optional[dict[str, Any]] = None,
+    web_enrichment: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """
     Calculate a transparent field-completeness-based confidence score (0.0 - 1.0).

@@ -3,7 +3,7 @@ import json
 import logging
 import os
 import re
-from typing import Any, Optional
+from typing import Any
 
 from dotenv import load_dotenv
 from openai import (
@@ -28,14 +28,13 @@ from src.models.company import (
 )
 from src.utils.usage import extract_api_usage
 
-
 logger = logging.getLogger(__name__)
 
 load_dotenv()
 
 MODEL_NAME = "openai/gpt-oss-120b"
 
-_client: Optional[OpenAI] = None
+_client: OpenAI | None = None
 
 
 def get_groq_client() -> OpenAI:

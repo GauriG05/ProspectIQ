@@ -1,10 +1,10 @@
 
 import re
+
 from bs4 import BeautifulSoup
 
 from src.crawler.browser import CrawlerError, crawl_page
 from src.utils.logger import get_logger
-
 
 logger = get_logger("ProspectIQ.Extraction")
 

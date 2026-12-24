@@ -1,3 +1,4 @@
+from src.models.claims import ClaimEvidence
 from src.quality.claim_verifier import (
     build_and_verify_claims,
     classify_source_tier,
@@ -5,7 +6,6 @@ from src.quality.claim_verifier import (
     summarize_claim_evidence,
     verify_claim,
 )
-from src.models.claims import ClaimEvidence
 
 
 def test_classify_source_tier():

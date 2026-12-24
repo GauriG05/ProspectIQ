@@ -1,7 +1,8 @@
 import re
-from typing import Any, Callable, Optional
+from collections.abc import Callable
+from typing import Any
 
-from evaluation.dataset import GoldCompany, GoldDataset
+from evaluation.dataset import GoldDataset
 from src.models.company import CompanyIntelligence
 
 
@@ -9,7 +10,7 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 
-def exact_match_accuracy(pairs: list[tuple[Optional[str], str]]) -> Optional[float]:
+def exact_match_accuracy(pairs: list[tuple[str | None, str]]) -> float | None:
     """Compute case/whitespace-insensitive exact-match accuracy (None if empty)."""
     if not pairs:
         return None
@@ -18,8 +19,8 @@ def exact_match_accuracy(pairs: list[tuple[Optional[str], str]]) -> Optional[flo
 
 
 def industry_match_accuracy(
-    records: list[tuple[Optional[str], str, list[str]]],
-) -> Optional[float]:
+    records: list[tuple[str | None, str, list[str]]],
+) -> float | None:
     """
     Compute industry classification accuracy against the canonical label and
     explicitly documented aliases (None if empty).
@@ -40,7 +41,7 @@ def industry_match_accuracy(
 def compute_list_prf(
     predicted: list[str],
     expected: list[str],
-    match_fn: Optional[Callable[[str, str], bool]] = None,
+    match_fn: Callable[[str, str], bool] | None = None,
 ) -> dict[str, Any]:
     """
     Compute precision, recall, and F1 for list-based fields.
@@ -103,7 +104,7 @@ def _audience_item_matches(predicted: str, gold_term: str) -> bool:
 
 
 def evaluate_overview_rubric(
-    overview: Optional[str],
+    overview: str | None,
     key_concepts: list[str],
 ) -> dict[str, Any]:
     """
@@ -219,8 +220,8 @@ def evaluate_predictions(
     """
     Evaluate ProspectIQ predictions against the manually verified gold dataset.
     """
-    name_pairs: list[tuple[Optional[str], str]] = []
-    industry_records: list[tuple[Optional[str], str, list[str]]] = []
+    name_pairs: list[tuple[str | None, str]] = []
+    industry_records: list[tuple[str | None, str, list[str]]] = []
     audience_prfs: list[dict[str, Any]] = []
     email_prfs: list[dict[str, Any]] = []
     leadership_prfs: list[dict[str, Any]] = []

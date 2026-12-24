@@ -1,9 +1,8 @@
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
 
 from src.models.company import EvidenceTier, VerificationStatus
-
 
 SourceType = Literal[
     "official_website",
@@ -21,7 +20,7 @@ class ClaimEvidence(BaseModel):
 
     field: str
     value: str
-    source_url: Optional[HttpUrl] = None
+    source_url: HttpUrl | None = None
     source_title: str = ""
     evidence_excerpt: str = ""
     evidence_tier: EvidenceTier = "LOW"
@@ -48,7 +47,7 @@ class CrawlDecision(BaseModel):
     selection_reason: str
     information_gap: str
     crawl_status: Literal["success", "failed", "skipped"] = "success"
-    status_code: Optional[int] = None
+    status_code: int | None = None
     extraction_result: str = ""
 
 

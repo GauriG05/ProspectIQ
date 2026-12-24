@@ -1,17 +1,15 @@
 
 import logging
 import os
-from typing import Optional
 
 from dotenv import load_dotenv
 from tavily import TavilyClient
-
 
 logger = logging.getLogger(__name__)
 
 load_dotenv()
 
-_client: Optional[TavilyClient] = None
+_client: TavilyClient | None = None
 
 
 def get_tavily_client() -> TavilyClient:

@@ -2,10 +2,8 @@
 import csv
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
-
 
 OUTPUT_DIR = Path("output")
 
@@ -121,7 +119,7 @@ def _build_csv_row(data: dict, domain: str = "") -> dict:
 def export_to_csv(
     data: dict,
     domain: str,
-    output_dir: Optional[Path] = None,
+    output_dir: Path | None = None,
 ) -> str:
     """
     Save company intelligence as a single-row CSV file.
@@ -135,7 +133,7 @@ def export_to_csv(
         domain,
     ).replace(".", "_")
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     filename = f"{safe_domain}_{timestamp}.csv"
     file_path = target_dir / filename
 
@@ -152,7 +150,7 @@ def export_to_csv(
 def export_batch_to_csv(
     results: list[dict],
     filename_prefix: str = "batch_summary",
-    output_dir: Optional[Path] = None,
+    output_dir: Path | None = None,
 ) -> str:
     """
     Export multiple successful company results into a consolidated CSV file.
@@ -160,7 +158,7 @@ def export_batch_to_csv(
     target_dir = Path(output_dir) if output_dir else OUTPUT_DIR
     target_dir.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     file_path = target_dir / f"{filename_prefix}_{timestamp}.csv"
 
     with file_path.open("w", newline="", encoding="utf-8-sig") as file:

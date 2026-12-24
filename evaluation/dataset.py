@@ -1,9 +1,7 @@
 import json
 from pathlib import Path
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
-
 
 DEFAULT_GOLD_DATASET_PATH = Path("evaluation/gold_dataset.json")
 
@@ -47,7 +45,7 @@ class GoldDataset(BaseModel):
     companies: list[GoldCompany] = Field(default_factory=list)
 
 
-def load_gold_dataset(path: Optional[Path] = None) -> GoldDataset:
+def load_gold_dataset(path: Path | None = None) -> GoldDataset:
     """Load and validate the gold evaluation dataset from JSON."""
     dataset_path = Path(path) if path else DEFAULT_GOLD_DATASET_PATH
     raw = json.loads(dataset_path.read_text(encoding="utf-8"))

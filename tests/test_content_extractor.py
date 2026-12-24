@@ -1,5 +1,5 @@
 import asyncio
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 from src.crawler.browser import PermanentCrawlError
 from src.extraction.content_extractor import (

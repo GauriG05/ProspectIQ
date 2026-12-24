@@ -1,5 +1,5 @@
 import re
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 from src.intelligence.web_enrichment import (
@@ -11,7 +11,6 @@ from src.intelligence.web_enrichment import (
 )
 from src.models.claims import ClaimEvidence, SourceType
 from src.models.company import EvidenceTier, VerificationStatus
-
 
 STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
@@ -46,7 +45,7 @@ def _is_valid_http_url(url: str) -> bool:
 
 
 def classify_source_tier(
-    source_url: Optional[str],
+    source_url: str | None,
     domain: str,
 ) -> tuple[SourceType, EvidenceTier, VerificationStatus]:
     """
@@ -242,9 +241,7 @@ def deduplicate_claims(claims: list[ClaimEvidence]) -> list[ClaimEvidence]:
             continue
 
         existing = deduped[existing_idx]
-        if tier_rank.get(claim.evidence_tier, 0) > tier_rank.get(existing.evidence_tier, 0):
-            deduped[existing_idx] = claim
-        elif (
+        if tier_rank.get(claim.evidence_tier, 0) > tier_rank.get(existing.evidence_tier, 0) or (
             tier_rank.get(claim.evidence_tier, 0) == tier_rank.get(existing.evidence_tier, 0)
             and len(claim.evidence_excerpt) > len(existing.evidence_excerpt)
         ):
@@ -257,7 +254,7 @@ def _find_best_excerpt_in_pages(
     pages: list[dict[str, Any]],
     target_text: str,
     field: str,
-) -> Optional[tuple[str, str, str]]:
+) -> tuple[str, str, str] | None:
     """
     Find the best matching (source_url, source_title, verbatim_excerpt) from
     crawled official pages without ever inventing quotations.
@@ -265,7 +262,7 @@ def _find_best_excerpt_in_pages(
     target_norm = _normalize_whitespace(target_text)
     target_tokens = set(_content_tokens(target_text))
 
-    best: Optional[tuple[int, str, str, str]] = None
+    best: tuple[int, str, str, str] | None = None
 
     for page in pages:
         url = str(page.get("source_url", "")).strip()
@@ -310,7 +307,7 @@ def build_and_verify_claims(
     company_data: dict[str, Any],
     crawled_pages: list[dict[str, Any]],
     domain: str,
-    contact_sources: Optional[list[dict[str, str]]] = None,
+    contact_sources: list[dict[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Build traceable, verified claim-level evidence records for a company's

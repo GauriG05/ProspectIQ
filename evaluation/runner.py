@@ -1,6 +1,6 @@
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +43,7 @@ def run_evaluation(
     """Run offline reproducible evaluation against saved JSON outputs."""
     gold_dataset = load_gold_dataset(gold_path)
     predictions = load_latest_predictions(output_dir)
-    evaluated_date = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    evaluated_date = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     report = evaluate_predictions(
         gold_dataset=gold_dataset,

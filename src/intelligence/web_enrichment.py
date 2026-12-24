@@ -3,7 +3,7 @@ import json
 import logging
 import os
 import re
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
@@ -23,12 +23,10 @@ from tenacity import (
 )
 
 from src.models.company import (
-    EvidenceTier,
     Leader,
     is_valid_linkedin_profile_url,
 )
 from src.search.tavily_search import search_company_web
-
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +34,7 @@ load_dotenv()
 
 MODEL_NAME = "openai/gpt-oss-120b"
 
-_client: Optional[OpenAI] = None
+_client: OpenAI | None = None
 
 
 def get_groq_client() -> OpenAI:
@@ -402,7 +400,7 @@ def _has_clear_name_identity(name: str) -> bool:
 def find_matching_search_result(
     source_url: str,
     search_results: list[dict],
-) -> Optional[dict]:
+) -> dict | None:
     """Find the Tavily search result whose URL matches source_url."""
     target = normalize_url(source_url)
     if not target:
@@ -629,7 +627,7 @@ def _deduplicate_leaders(leaders: list[dict]) -> list[dict]:
             else ""
         )
 
-        existing_idx: Optional[int] = None
+        existing_idx: int | None = None
         if name_key in name_to_idx:
             existing_idx = name_to_idx[name_key]
         elif linkedin_key and linkedin_key in linkedin_to_idx:

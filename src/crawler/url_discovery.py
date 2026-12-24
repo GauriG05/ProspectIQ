@@ -2,12 +2,10 @@
 import logging
 import re
 import xml.etree.ElementTree as ET
-from typing import Optional
-from urllib.parse import parse_qsl, urlencode, unquote, urlparse, urlunparse
+from urllib.parse import parse_qsl, unquote, urlencode, urlparse, urlunparse
 from urllib.robotparser import RobotFileParser
 
 import httpx
-
 
 logger = logging.getLogger(__name__)
 
@@ -252,7 +250,7 @@ def fetch_robots_rules(
 
 def is_url_allowed_by_robots(
     url: str,
-    robot_parser: Optional[RobotFileParser],
+    robot_parser: RobotFileParser | None,
     user_agent: str = "*",
 ) -> bool:
     """Return True if robots.txt allows fetching url (or if no parser exists)."""
@@ -295,7 +293,7 @@ def _parse_sitemap_xml(xml_text: str) -> tuple[list[str], list[str]]:
 
 def discover_sitemap_urls(
     base_url: str,
-    sitemap_urls: Optional[list[str]] = None,
+    sitemap_urls: list[str] | None = None,
     max_sitemaps: int = 3,
     max_urls: int = 200,
     timeout: float = 5.0,
@@ -427,8 +425,8 @@ def calculate_url_score(url: str) -> dict:
 def discover_relevant_urls(
     internal_links: list[str],
     max_urls: int = 10,
-    base_domain: Optional[str] = None,
-    robot_parser: Optional[RobotFileParser] = None,
+    base_domain: str | None = None,
+    robot_parser: RobotFileParser | None = None,
 ) -> list[dict]:
     """
     Rank internal URLs by relevance to company intelligence.

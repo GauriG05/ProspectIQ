@@ -94,9 +94,8 @@ def test_extract_company_intelligence_invalid_json_raises():
     with patch(
         "src.intelligence.llm_extractor._call_groq_extraction",
         return_value=_mock_completion("not valid json {{{"),
-    ):
-        with pytest.raises(RuntimeError, match="extraction failed"):
-            extract_company_intelligence("Some company content", "acme.com")
+    ), pytest.raises(RuntimeError, match="extraction failed"):
+        extract_company_intelligence("Some company content", "acme.com")
 
 
 def test_extract_company_intelligence_missing_fields_raises():
@@ -104,9 +103,8 @@ def test_extract_company_intelligence_missing_fields_raises():
     with patch(
         "src.intelligence.llm_extractor._call_groq_extraction",
         return_value=_mock_completion(json.dumps(bad_payload)),
-    ):
-        with pytest.raises(RuntimeError, match="extraction failed"):
-            extract_company_intelligence("Some company content", "acme.com")
+    ), pytest.raises(RuntimeError, match="extraction failed"):
+        extract_company_intelligence("Some company content", "acme.com")
 
 
 def test_extract_company_intelligence_empty_content_raises():

@@ -2,7 +2,6 @@
 import logging
 from pathlib import Path
 
-
 # Project log directory
 LOG_DIR = Path("logs")
 

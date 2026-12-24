@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from src.models.company import CompanyIntelligence, Leader
+from src.models.company import Leader
 from src.output.csv_exporter import CSV_FIELDNAMES, export_batch_to_csv, export_to_csv
 from src.output.json_exporter import export_to_json
 from src.quality.confidence import SCORING_BASIS, calculate_confidence_score

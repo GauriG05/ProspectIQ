@@ -1,6 +1,7 @@
 import re
 import time
-from typing import Any, Awaitable, Callable, Optional
+from collections.abc import Awaitable, Callable
+from typing import Any
 from urllib.parse import unquote, urlparse
 from urllib.robotparser import RobotFileParser
 
@@ -14,7 +15,6 @@ from src.crawler.url_discovery import (
 from src.extraction.content_extractor import clean_content, extract_public_emails
 from src.models.claims import AgentTrace, CrawlDecision
 from src.utils.logger import get_logger
-
 
 logger = get_logger("ProspectIQ.AdaptiveCrawler")
 
@@ -103,7 +103,7 @@ def detect_information_gaps(
 def _score_url_for_gaps(
     url: str,
     gaps: list[str],
-) -> tuple[int, Optional[str], str]:
+) -> tuple[int, str | None, str]:
     """
     Score a candidate URL taking active information gaps into account.
 
@@ -118,7 +118,7 @@ def _score_url_for_gaps(
     path = unquote(parsed.path).lower().strip("/")
     segments = [seg for seg in path.replace("_", "-").split("/") if seg]
 
-    best_gap: Optional[str] = None
+    best_gap: str | None = None
     best_boost = 0
     best_keyword = ""
 
@@ -149,16 +149,16 @@ def select_next_url(
     gaps: list[str],
     base_domain: str,
     visited_keys: set[str],
-    robot_parser: Optional[RobotFileParser] = None,
+    robot_parser: RobotFileParser | None = None,
     max_depth: int = 2,
-) -> Optional[tuple[str, int, str, str]]:
+) -> tuple[str, int, str, str] | None:
     """
     Choose the highest-priority unvisited candidate URL respecting domain,
     robots.txt, and max_depth restrictions.
 
     Returns (canonical_url, depth, information_gap, selection_reason) or None.
     """
-    best_choice: Optional[tuple[int, int, str, int, str, str]] = None
+    best_choice: tuple[int, int, str, int, str, str] | None = None
 
     for raw_url, depth in candidates:
         if depth > max_depth:
@@ -195,13 +195,13 @@ def select_next_url(
 
 async def run_adaptive_crawl(
     homepage_data: dict[str, Any],
-    seed_urls: Optional[list[str]] = None,
-    robot_parser: Optional[RobotFileParser] = None,
+    seed_urls: list[str] | None = None,
+    robot_parser: RobotFileParser | None = None,
     max_pages: int = 10,
     max_depth: int = 2,
     time_budget_seconds: float = 90.0,
-    crawl_fn: Optional[Callable[[str], Awaitable[dict]]] = None,
-    clock_fn: Optional[Callable[[], float]] = None,
+    crawl_fn: Callable[[str], Awaitable[dict]] | None = None,
+    clock_fn: Callable[[], float] | None = None,
 ) -> dict[str, Any]:
     """
     Goal-directed adaptive crawling loop starting from an already-crawled homepage.

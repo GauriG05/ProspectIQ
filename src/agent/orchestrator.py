@@ -8,12 +8,10 @@ from src.crawler.url_discovery import (
     fetch_robots_rules,
 )
 from src.extraction.content_extractor import extract_multiple_pages
-from src.intelligence.llm_extractor import (
-    MODEL_NAME as EXTRACTION_MODEL_NAME,
-    extract_company_intelligence,
-)
+from src.intelligence.llm_extractor import MODEL_NAME as EXTRACTION_MODEL_NAME
+from src.intelligence.llm_extractor import extract_company_intelligence
+from src.intelligence.web_enrichment import MODEL_NAME as ENRICHMENT_MODEL_NAME
 from src.intelligence.web_enrichment import (
-    MODEL_NAME as ENRICHMENT_MODEL_NAME,
     enrich_company_intelligence,
     is_valid_public_business_email,
 )
@@ -23,7 +21,6 @@ from src.quality.claim_verifier import build_and_verify_claims, summarize_claim_
 from src.quality.confidence import calculate_confidence_score
 from src.utils.logger import get_logger
 from src.utils.usage import UsageTracker
-
 
 logger = get_logger("ProspectIQ.Agent")
 

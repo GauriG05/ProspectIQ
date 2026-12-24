@@ -1,10 +1,8 @@
 
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
-from typing import Optional
-
 
 OUTPUT_DIR = Path("output")
 
@@ -12,7 +10,7 @@ OUTPUT_DIR = Path("output")
 def export_to_json(
     data: dict,
     domain: str,
-    output_dir: Optional[Path] = None,
+    output_dir: Path | None = None,
 ) -> str:
     """
     Save company intelligence as a formatted JSON file.
@@ -28,7 +26,7 @@ def export_to_json(
     ).replace(".", "_")
 
     # Add UTC timestamp to avoid overwriting previous results
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
 
     filename = f"{safe_domain}_{timestamp}.json"
     file_path = target_dir / filename

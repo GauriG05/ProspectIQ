@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-
 REPORTS_DIR = Path("evaluation/reports")
 
 

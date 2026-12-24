@@ -1,15 +1,12 @@
 
 import logging
 import re
-from typing import Optional
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
-from playwright.async_api import (
-    Error as PlaywrightError,
-    TimeoutError as PlaywrightTimeoutError,
-    async_playwright,
-)
+from playwright.async_api import Error as PlaywrightError
+from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+from playwright.async_api import async_playwright
 from tenacity import (
     before_sleep_log,
     retry,
@@ -17,7 +14,6 @@ from tenacity import (
     stop_after_attempt,
     wait_exponential,
 )
-
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +73,7 @@ class CrawlerError(RuntimeError):
         self,
         message: str,
         url: str,
-        status_code: Optional[int] = None,
+        status_code: int | None = None,
         reason: str = "crawl_error",
         retryable: bool = False,
     ) -> None:
@@ -95,7 +91,7 @@ class TransientCrawlError(CrawlerError):
         self,
         message: str,
         url: str,
-        status_code: Optional[int] = None,
+        status_code: int | None = None,
         reason: str = "transient_error",
     ) -> None:
         super().__init__(
@@ -114,7 +110,7 @@ class PermanentCrawlError(CrawlerError):
         self,
         message: str,
         url: str,
-        status_code: Optional[int] = None,
+        status_code: int | None = None,
         reason: str = "permanent_error",
     ) -> None:
         super().__init__(
@@ -126,7 +122,7 @@ class PermanentCrawlError(CrawlerError):
         )
 
 
-def _is_bot_challenge(title: str, text: str, status_code: Optional[int]) -> bool:
+def _is_bot_challenge(title: str, text: str, status_code: int | None) -> bool:
     """Detect common anti-bot challenge interstitials."""
     # Legitimate pages can mention "captcha" in docs; require short body or block status.
     if status_code not in (403, 503, 429) and len(text) > 1500:
@@ -171,7 +167,7 @@ def _classify_playwright_error(url: str, error: Exception) -> CrawlerError:
     )
 
 
-def _validate_http_status(url: str, status_code: Optional[int]) -> None:
+def _validate_http_status(url: str, status_code: int | None) -> None:
     """Raise PermanentCrawlError or TransientCrawlError on failing HTTP status."""
     if status_code is None:
         return

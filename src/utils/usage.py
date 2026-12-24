@@ -1,9 +1,9 @@
 
 import os
-from typing import Any, Optional
+from typing import Any
 
 
-def _parse_optional_float_env(var_name: str) -> Optional[float]:
+def _parse_optional_float_env(var_name: str) -> float | None:
     """Read a non-negative float pricing env var, returning None if unset or invalid."""
     raw = os.getenv(var_name)
     if raw is None or not raw.strip():
@@ -23,7 +23,7 @@ def _parse_optional_float_env(var_name: str) -> Optional[float]:
 def calculate_estimated_cost_usd(
     prompt_tokens: int,
     completion_tokens: int,
-) -> Optional[float]:
+) -> float | None:
     """
     Calculate estimated LLM cost in USD using configurable environment variables.
 
@@ -83,7 +83,7 @@ class UsageTracker:
         self,
         stage: str,
         usage: dict[str, int],
-        model: Optional[str] = None,
+        model: str | None = None,
     ) -> None:
         """Record actual token counts for a single LLM call."""
         prompt = int(usage.get("prompt_tokens", 0) or 0)

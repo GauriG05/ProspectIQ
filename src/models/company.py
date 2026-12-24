@@ -1,15 +1,8 @@
 
-from typing import Literal, Optional
+from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    Field,
-    HttpUrl,
-    field_validator
-)
-
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
 
 EvidenceTier = Literal["HIGH", "MEDIUM", "LOW"]
 VerificationStatus = Literal["verified", "unverified", "rejected"]
@@ -53,11 +46,11 @@ class Leader(BaseModel):
 
     name: str
     role: str
-    linkedin_url: Optional[HttpUrl] = None
+    linkedin_url: HttpUrl | None = None
     source_url: HttpUrl
     evidence: str
-    evidence_tier: Optional[EvidenceTier] = None
-    verification_status: Optional[VerificationStatus] = None
+    evidence_tier: EvidenceTier | None = None
+    verification_status: VerificationStatus | None = None
 
     @field_validator("name", "role", "evidence")
     @classmethod
@@ -73,8 +66,8 @@ class Leader(BaseModel):
     @classmethod
     def validate_linkedin_url(
         cls,
-        value: Optional[HttpUrl]
-    ) -> Optional[HttpUrl]:
+        value: HttpUrl | None
+    ) -> HttpUrl | None:
 
         if value is None:
             return value
@@ -96,7 +89,7 @@ class CompanyIntelligence(BaseModel):
 
     company_name: str
     company_overview: str
-    industry: Optional[str] = None
+    industry: str | None = None
     target_audience: list[str] = Field(default_factory=list)
     leadership: list[Leader] = Field(default_factory=list)
     unverified_leadership_candidates: list[Leader] = Field(default_factory=list)
