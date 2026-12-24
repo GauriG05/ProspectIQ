@@ -51,6 +51,25 @@ def test_enrich_company_full_pipeline_mocked(tmp_path: Path):
             },
         ],
         "errors": [],
+        "agent_trace": {
+            "decisions": [
+                {
+                    "selected_url": "https://acme.com/",
+                    "depth": 0,
+                    "selection_reason": "Initial homepage entry point.",
+                    "information_gap": "overview",
+                    "crawl_status": "success",
+                    "status_code": 200,
+                    "extraction_result": "Extracted 37 chars, 1 email(s).",
+                }
+            ],
+            "pages_selected": 2,
+            "max_pages": 10,
+            "max_depth": 2,
+            "time_budget_seconds": 90.0,
+            "elapsed_seconds": 0.1,
+            "stop_reason": "no_more_relevant_urls",
+        },
     }
     fake_company = CompanyIntelligence.model_validate({
         "company_name": "Acme",
@@ -92,7 +111,14 @@ def test_enrich_company_full_pipeline_mocked(tmp_path: Path):
             "contacts_added": 0,
             "contact_sources": [],
             "evidence_sources_count": 4,
-            "evidence": [{"category": "leadership", "source_url": "https://www.crunchbase.com/person/john-smith", "source_title": "CB", "source_score": 0.9}],
+            "evidence": [
+                {
+                    "category": "leadership",
+                    "source_url": "https://www.crunchbase.com/person/john-smith",
+                    "source_title": "CB",
+                    "source_score": 0.9,
+                }
+            ],
             "errors": [],
             "usage": {"prompt_tokens": 200, "completion_tokens": 100, "total_tokens": 300},
         }
@@ -101,7 +127,7 @@ def test_enrich_company_full_pipeline_mocked(tmp_path: Path):
     with patch("src.agent.orchestrator.crawl_page", new=AsyncMock(return_value=fake_homepage)), \
          patch("src.agent.orchestrator.fetch_robots_rules", return_value={"fetched": False, "parser": None, "sitemaps": []}), \
          patch("src.agent.orchestrator.discover_sitemap_urls", return_value=[]), \
-         patch("src.agent.orchestrator.extract_multiple_pages", new=AsyncMock(return_value=fake_extraction)), \
+         patch("src.agent.orchestrator.run_adaptive_crawl", new=AsyncMock(return_value=fake_extraction)), \
          patch("src.agent.orchestrator.extract_company_intelligence", return_value=(fake_company, {"prompt_tokens": 400, "completion_tokens": 150, "total_tokens": 550})), \
          patch("src.agent.orchestrator.enrich_company_intelligence", side_effect=fake_enrich), \
          patch("src.output.json_exporter.OUTPUT_DIR", tmp_path), \
@@ -115,6 +141,9 @@ def test_enrich_company_full_pipeline_mocked(tmp_path: Path):
     assert result["web_enrichment"]["search_performed"] is True
     assert result["usage"]["total_tokens"] == 850
     assert result["crawl_summary"]["pages_successful"] == 2
+    assert len(result["claim_evidence"]) >= 1
+    assert result["agent_trace"]["stop_reason"] == "no_more_relevant_urls"
+    assert result["evaluation"]["status"] == "not_run"
     assert Path(result["exported_files"]["json"]).exists()
     assert Path(result["exported_files"]["csv"]).exists()
 
@@ -145,6 +174,15 @@ def test_enrich_company_survives_tavily_failure(tmp_path: Path):
             }
         ],
         "errors": [],
+        "agent_trace": {
+            "decisions": [],
+            "pages_selected": 1,
+            "max_pages": 10,
+            "max_depth": 2,
+            "time_budget_seconds": 90.0,
+            "elapsed_seconds": 0.05,
+            "stop_reason": "no_more_relevant_urls",
+        },
     }
     fake_company = CompanyIntelligence.model_validate({
         "company_name": "Acme",
@@ -158,7 +196,7 @@ def test_enrich_company_survives_tavily_failure(tmp_path: Path):
     with patch("src.agent.orchestrator.crawl_page", new=AsyncMock(return_value=fake_homepage)), \
          patch("src.agent.orchestrator.fetch_robots_rules", return_value={"fetched": False, "parser": None, "sitemaps": []}), \
          patch("src.agent.orchestrator.discover_sitemap_urls", return_value=[]), \
-         patch("src.agent.orchestrator.extract_multiple_pages", new=AsyncMock(return_value=fake_extraction)), \
+         patch("src.agent.orchestrator.run_adaptive_crawl", new=AsyncMock(return_value=fake_extraction)), \
          patch("src.agent.orchestrator.extract_company_intelligence", return_value=(fake_company, {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150})), \
          patch("src.agent.orchestrator.enrich_company_intelligence", side_effect=RuntimeError("Tavily timeout")), \
          patch("src.output.json_exporter.OUTPUT_DIR", tmp_path), \
@@ -169,6 +207,8 @@ def test_enrich_company_survives_tavily_failure(tmp_path: Path):
     assert result["web_enrichment"]["search_performed"] is False
     assert "Tavily timeout" in result["web_enrichment"]["errors"][0]["error"]
     assert result["usage"]["total_tokens"] == 150
+    assert "claim_evidence" in result
+    assert "agent_trace" in result
 
 
 def test_batch_isolation_one_domain_failure_does_not_stop_others():

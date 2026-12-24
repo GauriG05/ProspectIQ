@@ -414,3 +414,166 @@ pytest -m integration
 - **Anti-bot protection:** Sites protected by Cloudflare/CAPTCHA/WAF challenges are detected and reported as `PermanentCrawlError(reason="bot_protection_detected")` rather than bypassed.
 - **Directory freshness:** `MEDIUM`-tier candidates from third-party directories may include outdated titles; they are intentionally isolated in `unverified_leadership_candidates`.
 - **Single-page email parsing:** Contact emails displayed only as images, obfuscated JavaScript, or inside contact forms cannot be extracted.
+
+---
+
+# ProspectIQ v2
+
+The `feature/prospectiq-v2` upgrade extends the stable v1 pipeline with **claim-level evidence verification**, **goal-directed adaptive crawling**, a **reproducible evaluation framework**, **Docker**, and **GitHub Actions CI** — without breaking existing JSON/CSV consumers.
+
+## V2 Architecture & Adaptive Crawling Workflow
+
+```mermaid
+flowchart TD
+    H["Homepage Crawl (depth=0)"] --> G["Detect Information Gaps (overview, product, leadership, contact)"]
+    G --> C{"Gaps remaining & within budget?"}
+    C -- No --> S["Stop & Record stop_reason in agent_trace"]
+    C -- Yes --> R["Score Unvisited Same-Domain URLs for Active Gaps"]
+    R --> P["Crawl Top Candidate (respects robots.txt, max_depth, max_pages, time_budget)"]
+    P --> E["Extract Clean Content, Emails & New Internal Links"]
+    E --> D["Log CrawlDecision (URL, reason, gap, status, result)"]
+    D --> G
+    S --> L["Groq Extraction + Tavily Enrichment"]
+    L --> V["Claim-Level Evidence Verification (claim_verifier.py)"]
+    V --> O["Export JSON & CSV (v1 + v2 additive fields)"]
+```
+
+## 1. Claim-Level Evidence Verification
+
+Modules: `src/models/claims.py` and `src/quality/claim_verifier.py`.
+
+Every key extracted field (`company_name`, `company_overview`, `industry`, `target_audience`, `leadership`, `unverified_leadership_candidates`, `contact_points`) is converted into structured, deduplicated `ClaimEvidence` records:
+
+```json
+{
+    "field": "industry",
+    "value": "Voice AI",
+    "source_url": "https://vapi.ai/",
+    "source_title": "Vapi",
+    "evidence_excerpt": "Verbatim text from source",
+    "evidence_tier": "HIGH",
+    "verification_status": "verified",
+    "source_type": "official_website",
+    "reason": "Verbatim excerpt verified against official website."
+}
+```
+
+Safeguards:
+- Missing or invalid `source_url`, missing/mismatched `evidence_excerpt`, or unsupported values are marked `LOW` / `rejected`.
+- Reputable third-party and identifiable external sources stay `MEDIUM` / `unverified`.
+- Official company sites and individual LinkedIn profiles (`/in/`, `/pub/`) with verified verbatim excerpts receive `HIGH` / `verified`.
+- Existing leadership evidence metadata is preserved without fabricating quotations.
+- Deduplication keys on `(field, normalized_value, normalized_source_url)` and keeps the highest evidence tier.
+
+## 2. Adaptive Autonomous Crawling
+
+Module: `src/crawler/adaptive_crawler.py` (integrated into `src/agent/orchestrator.py` with `use_adaptive_crawl=True` by default).
+
+- Starts from the crawled homepage (`depth=0`) and detects missing/thin signals (`overview`, `product`, `leadership`, `contact`) using deterministic heuristics (no extra LLM calls inside the crawl loop).
+- Boosts candidate URLs matching active gaps (e.g. `/team` & `/leadership` when leadership is missing; `/contact`, `/sales`, `/support` when contacts are missing; `/product` & `/solutions` when product details are thin).
+- Enforces same-domain restrictions, `robots.txt` rules, deduplication, `max_pages` (default `10`), `max_depth` (default `2`), and `time_budget_seconds` (default `90.0`).
+- Records every navigation choice and the final `stop_reason` (`required_information_complete`, `max_pages_reached`, `time_budget_exhausted`, or `no_more_relevant_urls`) in `agent_trace`.
+- Failed or blocked subpages are logged in `agent_trace.decisions` and `crawl_summary.failed_page_details` without aborting the run.
+
+## 3. Evaluation & Benchmarking Framework
+
+Package: `evaluation/` (`dataset.py`, `metrics.py`, `report.py`, `runner.py`, `gold_dataset.json`).
+
+Run offline reproducible evaluation against saved outputs:
+
+```bash
+python -m evaluation.runner --prompt-version v1-baseline
+```
+
+Reports are written to `evaluation/reports/` (separated from production `output/`).
+
+### Measured Baseline Results (`eval_report_v1-baseline_20261224_132143.md`)
+
+Evaluated on the 3-company gold dataset (`postman.com`, `supabase.com`, `vapi.ai`, model `openai/gpt-oss-120b`, date `2026-12-24`):
+
+| Metric | Measured Value |
+| --- | :---: |
+| `company_name_accuracy` | `1.0` |
+| `industry_accuracy` | `1.0` |
+| `target_audience_precision` / `recall` / `f1` | `0.7` / `0.7778` / `0.7369` |
+| `email_precision` / `recall` / `f1` | `0.9091` / `1.0` / `0.9524` |
+| `leadership_precision` / `recall` / `f1` | `0.875` / `0.7778` / `0.8235` |
+| `evidence_verification_rate` | `null` (v1 baseline outputs predate `claim_evidence`) |
+| `unsupported_claim_rate` | `null` (v1 baseline outputs predate `claim_evidence`) |
+| `structured_output_validation_rate` | `1.0` |
+
+Why leadership recall is `0.7778` (honest conservatism, not gamed):
+- On `supabase.com`, `Paul Copplestone` is retained in ground truth even though the strict verbatim-excerpt verifier rejected him when the LLM quote did not match exactly.
+- On `vapi.ai`, LinkedIn displays `Jordan D` while ground truth lists `Jordan Dearsley`; strict exact-name matching intentionally records the discrepancy rather than expanding the abbreviation.
+
+### Evaluation Limitations
+- Only 3 manually curated companies; metrics are coarse and not statistically generalizable.
+- Company overviews are evaluated via a transparent structural rubric (`non_empty`, `exactly_two_sentences`, `covers_all_key_concepts`) rather than a synthetic numeric accuracy score.
+- Target audience matching uses normalized substring overlap because valid free-text phrasings vary.
+- Leadership and public contact emails change over time (verified date: `2026-12-23`).
+
+## 4. Docker
+
+Files: `Dockerfile` (`python:3.12-slim` + Playwright Chromium) and `.dockerignore` (excludes `.env`, `venv`, `.git`, `logs`, `output`, caches).
+
+Build and run with runtime environment variables (never bake `.env` into the image):
+
+```bash
+docker build -t prospectiq:v2 .
+docker run --rm --env-file .env -v "${PWD}/output:/app/output" prospectiq:v2
+```
+
+*Note: Docker was not installed in the local development environment used to prepare v2, so `Dockerfile` and `.dockerignore` were validated statically rather than via a live container build.*
+
+## 5. GitHub Actions CI
+
+Workflow: `.github/workflows/ci.yml`.
+
+- Triggers on `push` (`main`, `feature/**`) and `pull_request` (`main`).
+- Sets up Python `3.12`, installs `requirements.txt` and `ruff`, and installs Playwright Chromium dependencies.
+- Runs `python -m compileall -q src evaluation tests`, `ruff check src evaluation tests`, and `pytest -v`.
+- Does **not** require live `GROQ_API_KEY` or `TAVILY_API_KEY` secrets.
+
+## 6. V2 Output Schema Extensions
+
+All existing v1 keys remain unchanged. V2 adds:
+
+```json
+{
+    "claim_evidence": [],
+    "agent_trace": {
+        "decisions": [],
+        "pages_selected": 0,
+        "max_pages": 10,
+        "max_depth": 2,
+        "time_budget_seconds": 90.0,
+        "elapsed_seconds": 0.0,
+        "stop_reason": ""
+    },
+    "evaluation": {
+        "status": "not_run",
+        "metrics": {}
+    }
+}
+```
+
+CSV exports append matching trailing columns: `claim_evidence_count`, `verified_claims_count`, `unverified_claims_count`, `claim_evidence`, `agent_pages_selected`, `agent_stop_reason`, and `evaluation_status`.
+
+## 7. V2 Testing
+
+```bash
+# All offline unit tests (63 tests: v1 + v2 claims, adaptive crawler, evaluation, CI/Docker)
+pytest -v
+
+# Live three-domain integration tests (requires network & API keys)
+pytest -m integration
+```
+
+## 8. V2 Known Limitations
+
+- Adaptive crawling uses fast deterministic heuristics (zero extra LLM calls inside the crawl loop), so subtle semantic signals may still require Tavily enrichment.
+- Claim verification performs exact normalized substring matching for excerpts and conservative token overlap for synthesized fields (`industry`, `target_audience`, `company_overview`).
+- Docker build/run was validated statically because Docker is unavailable on the local Windows host.
+- `ruff` is executed in GitHub Actions CI and was not installed in the local virtual environment.
+- Live v2 end-to-end runs with `claim_evidence` + `agent_trace` populated in `output/` have not yet been executed in this upgrade turn (existing `output/` retains the verified v1 baseline outputs used for the measured baseline evaluation above).
+

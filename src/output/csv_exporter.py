@@ -32,6 +32,13 @@ CSV_FIELDNAMES = [
     "pages_attempted",
     "pages_successful",
     "pages_failed",
+    "claim_evidence_count",
+    "verified_claims_count",
+    "unverified_claims_count",
+    "claim_evidence",
+    "agent_pages_selected",
+    "agent_stop_reason",
+    "evaluation_status",
 ]
 
 
@@ -68,6 +75,15 @@ def _build_csv_row(data: dict, domain: str = "") -> dict:
     pages_failed = crawl_summary.get("pages_failed", data.get("pages_failed", 0))
 
     estimated_cost = usage.get("estimated_cost_usd")
+    claims = data.get("claim_evidence", []) or []
+    verified_claims = sum(
+        1 for c in claims if isinstance(c, dict) and c.get("verification_status") == "verified"
+    )
+    unverified_claims = sum(
+        1 for c in claims if isinstance(c, dict) and c.get("verification_status") == "unverified"
+    )
+    agent_trace = data.get("agent_trace", {}) or {}
+    evaluation = data.get("evaluation", {}) or {}
 
     return {
         "input_domain": data.get("input_domain", domain),
@@ -92,6 +108,13 @@ def _build_csv_row(data: dict, domain: str = "") -> dict:
         "pages_attempted": pages_attempted,
         "pages_successful": pages_successful,
         "pages_failed": pages_failed,
+        "claim_evidence_count": len(claims),
+        "verified_claims_count": verified_claims,
+        "unverified_claims_count": unverified_claims,
+        "claim_evidence": json.dumps(claims, ensure_ascii=False),
+        "agent_pages_selected": agent_trace.get("pages_selected", 0),
+        "agent_stop_reason": agent_trace.get("stop_reason", ""),
+        "evaluation_status": evaluation.get("status", "not_run"),
     }
 
 

@@ -1,0 +1,168 @@
+{
+    "dataset_version": "1.0",
+    "description": "Manually curated, small-scale benchmark dataset for evaluating ProspectIQ extraction quality against authoritative public sources. Not derived from LLM output.",
+    "limitations": [
+        "Contains only 3 benchmark companies (Postman, Supabase, Vapi); percentages are coarse and not statistically generalizable.",
+        "Leadership roles and public contact emails change over time; records reflect public pages observed on verified_date.",
+        "Target audience matching uses normalized keyword overlap because free-text phrasing varies across valid answers.",
+        "Overview quality uses a transparent structural rubric rather than a fabricated numeric accuracy score."
+    ],
+    "companies": [
+        {
+            "domain": "postman.com",
+            "company_name": "Postman",
+            "industry": "API Management",
+            "industry_aliases": [
+                "api management",
+                "api platform",
+                "developer tools",
+                "api management / developer tools"
+            ],
+            "overview_key_concepts": [
+                "api",
+                "design",
+                "test"
+            ],
+            "target_audience": [
+                "developers",
+                "engineering teams",
+                "enterprises"
+            ],
+            "leadership": [
+                {
+                    "name": "Abhinav Asthana",
+                    "role": "CEO and Co-founder",
+                    "source_url": "https://www.linkedin.com/in/abhinavasthana"
+                },
+                {
+                    "name": "Ankit Sobti",
+                    "role": "Co-founder and CTO",
+                    "source_url": "https://www.linkedin.com/in/ankit-sobti"
+                },
+                {
+                    "name": "Abhijit Kane",
+                    "role": "Co-founder",
+                    "source_url": "https://www.postman.com/company/press-media/"
+                }
+            ],
+            "contact_points": [
+                "info@postman.com",
+                "info-jp@postman.com",
+                "help@postman.com",
+                "accommodations@postman.com"
+            ],
+            "authoritative_sources": [
+                "https://www.postman.com/about-postman",
+                "https://www.postman.com/company/press-media/",
+                "https://www.postman.com/company/contact-us",
+                "https://www.linkedin.com/in/abhinavasthana",
+                "https://www.linkedin.com/in/ankit-sobti"
+            ],
+            "verified_date": "2026-12-23",
+            "notes": "All three co-founders and four listed public business emails were verified on official Postman pages and individual LinkedIn profiles."
+        },
+        {
+            "domain": "supabase.com",
+            "company_name": "Supabase",
+            "industry": "Backend-as-a-Service",
+            "industry_aliases": [
+                "backend-as-a-service",
+                "backend-as-a-service (baas)",
+                "baas",
+                "database as a service",
+                "postgres platform"
+            ],
+            "overview_key_concepts": [
+                "postgres",
+                "database",
+                "developers"
+            ],
+            "target_audience": [
+                "developers",
+                "enterprises",
+                "startups"
+            ],
+            "leadership": [
+                {
+                    "name": "Paul Copplestone",
+                    "role": "CEO and Co-founder",
+                    "source_url": "https://www.linkedin.com/in/paulcopplestone"
+                },
+                {
+                    "name": "Ant Wilson",
+                    "role": "CTO and Co-founder",
+                    "source_url": "https://uk.linkedin.com/in/ant-wilson-46179937"
+                },
+                {
+                    "name": "Tracy Lane",
+                    "role": "General Counsel",
+                    "source_url": "https://supabase.com/contact-us"
+                },
+                {
+                    "name": "Jakob Steinn",
+                    "role": "Co-founder & Tech Lead",
+                    "source_url": "https://supabase.com/contact-us"
+                }
+            ],
+            "contact_points": [
+                "support@supabase.com",
+                "legal@supabase.com",
+                "privacy@supabase.com",
+                "security@supabase.com",
+                "abuse@supabase.com"
+            ],
+            "authoritative_sources": [
+                "https://supabase.com/contact-us",
+                "https://supabase.com/support-policy",
+                "https://www.linkedin.com/in/paulcopplestone",
+                "https://uk.linkedin.com/in/ant-wilson-46179937"
+            ],
+            "verified_date": "2026-12-23",
+            "notes": "Paul Copplestone is intentionally retained in ground truth so recall honestly reflects conservative verbatim-excerpt rejections."
+        },
+        {
+            "domain": "vapi.ai",
+            "company_name": "Vapi",
+            "industry": "Voice AI",
+            "industry_aliases": [
+                "voice ai",
+                "conversational ai",
+                "voice ai platform",
+                "voice ai / conversational ai"
+            ],
+            "overview_key_concepts": [
+                "voice",
+                "ai",
+                "agents"
+            ],
+            "target_audience": [
+                "enterprises",
+                "developers",
+                "customer support"
+            ],
+            "leadership": [
+                {
+                    "name": "Jordan Dearsley",
+                    "role": "Founder, CEO",
+                    "source_url": "https://www.linkedin.com/in/jordandearsley"
+                },
+                {
+                    "name": "Nikhil Gupta",
+                    "role": "Founder, CTO",
+                    "source_url": "https://www.linkedin.com/in/nikhilro"
+                }
+            ],
+            "contact_points": [
+                "support@vapi.ai"
+            ],
+            "authoritative_sources": [
+                "https://vapi.ai/",
+                "https://docs.vapi.ai/support",
+                "https://www.linkedin.com/in/jordandearsley",
+                "https://www.linkedin.com/in/nikhilro"
+            ],
+            "verified_date": "2026-12-23",
+            "notes": "Jordan Dearsley's LinkedIn snippet displays 'Jordan D' / 'Jordan D.'; strict exact-name matching intentionally records that discrepancy rather than inflating recall."
+        }
+    ]
+}

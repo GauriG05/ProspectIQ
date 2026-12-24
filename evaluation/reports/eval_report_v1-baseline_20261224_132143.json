@@ -1,0 +1,212 @@
+{
+    "metadata": {
+        "dataset_version": "1.0",
+        "model_name": "openai/gpt-oss-120b",
+        "prompt_version": "v1-baseline",
+        "evaluated_date": "2026-12-24T13:21:43Z",
+        "companies_in_dataset": 3,
+        "companies_evaluated": 3,
+        "missing_domains": []
+    },
+    "evaluation_summary": {
+        "company_name_accuracy": 1.0,
+        "industry_accuracy": 1.0,
+        "target_audience_precision": 0.7,
+        "target_audience_recall": 0.7778,
+        "target_audience_f1": 0.7369,
+        "email_precision": 0.9091,
+        "email_recall": 1.0,
+        "email_f1": 0.9524,
+        "leadership_precision": 0.875,
+        "leadership_recall": 0.7778,
+        "leadership_f1": 0.8235,
+        "evidence_verification_rate": null,
+        "unsupported_claim_rate": null,
+        "structured_output_validation_rate": 1.0
+    },
+    "claim_summary": {
+        "total_claims": 0,
+        "verified_claims": 0,
+        "unverified_claims": 0,
+        "rejected_claims": 0,
+        "evidence_verification_rate": null,
+        "unsupported_claim_rate": null,
+        "note": "No claim_evidence records present in evaluated outputs."
+    },
+    "per_company": [
+        {
+            "domain": "postman.com",
+            "structured_validation_passed": true,
+            "company_name_match": true,
+            "industry_match": true,
+            "overview_rubric": {
+                "rubric_pass": true,
+                "sentence_count": 2,
+                "checks": {
+                    "non_empty": true,
+                    "exactly_two_sentences": true,
+                    "covers_all_key_concepts": true
+                },
+                "matched_concepts": [
+                    "api",
+                    "design",
+                    "test"
+                ],
+                "missing_concepts": [],
+                "note": "Evaluated via structural rubric (no synthetic numeric accuracy score)."
+            },
+            "target_audience": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0
+            },
+            "contact_points": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tp": 4,
+                "fp": 0,
+                "fn": 0
+            },
+            "leadership": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0
+            },
+            "claim_metrics": {
+                "total_claims": 0,
+                "verified_claims": 0,
+                "unverified_claims": 0,
+                "rejected_claims": 0,
+                "evidence_verification_rate": null,
+                "unsupported_claim_rate": null,
+                "note": "No claim_evidence records present in evaluated outputs."
+            },
+            "notes": "All three co-founders and four listed public business emails were verified on official Postman pages and individual LinkedIn profiles."
+        },
+        {
+            "domain": "supabase.com",
+            "structured_validation_passed": true,
+            "company_name_match": true,
+            "industry_match": true,
+            "overview_rubric": {
+                "rubric_pass": true,
+                "sentence_count": 2,
+                "checks": {
+                    "non_empty": true,
+                    "exactly_two_sentences": true,
+                    "covers_all_key_concepts": true
+                },
+                "matched_concepts": [
+                    "postgres",
+                    "database",
+                    "developers"
+                ],
+                "missing_concepts": [],
+                "note": "Evaluated via structural rubric (no synthetic numeric accuracy score)."
+            },
+            "target_audience": {
+                "precision": 0.5,
+                "recall": 0.6667,
+                "f1": 0.5714,
+                "tp": 2,
+                "fp": 2,
+                "fn": 1
+            },
+            "contact_points": {
+                "precision": 0.8333,
+                "recall": 1.0,
+                "f1": 0.9091,
+                "tp": 5,
+                "fp": 1,
+                "fn": 0
+            },
+            "leadership": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571,
+                "tp": 3,
+                "fp": 0,
+                "fn": 1
+            },
+            "claim_metrics": {
+                "total_claims": 0,
+                "verified_claims": 0,
+                "unverified_claims": 0,
+                "rejected_claims": 0,
+                "evidence_verification_rate": null,
+                "unsupported_claim_rate": null,
+                "note": "No claim_evidence records present in evaluated outputs."
+            },
+            "notes": "Paul Copplestone is intentionally retained in ground truth so recall honestly reflects conservative verbatim-excerpt rejections."
+        },
+        {
+            "domain": "vapi.ai",
+            "structured_validation_passed": true,
+            "company_name_match": true,
+            "industry_match": true,
+            "overview_rubric": {
+                "rubric_pass": true,
+                "sentence_count": 2,
+                "checks": {
+                    "non_empty": true,
+                    "exactly_two_sentences": true,
+                    "covers_all_key_concepts": true
+                },
+                "matched_concepts": [
+                    "voice",
+                    "ai",
+                    "agents"
+                ],
+                "missing_concepts": [],
+                "note": "Evaluated via structural rubric (no synthetic numeric accuracy score)."
+            },
+            "target_audience": {
+                "precision": 0.6667,
+                "recall": 0.6667,
+                "f1": 0.6667,
+                "tp": 2,
+                "fp": 1,
+                "fn": 1
+            },
+            "contact_points": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+            },
+            "leadership": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1
+            },
+            "claim_metrics": {
+                "total_claims": 0,
+                "verified_claims": 0,
+                "unverified_claims": 0,
+                "rejected_claims": 0,
+                "evidence_verification_rate": null,
+                "unsupported_claim_rate": null,
+                "note": "No claim_evidence records present in evaluated outputs."
+            },
+            "notes": "Jordan Dearsley's LinkedIn snippet displays 'Jordan D' / 'Jordan D.'; strict exact-name matching intentionally records that discrepancy rather than inflating recall."
+        }
+    ],
+    "dataset_limitations": [
+        "Contains only 3 benchmark companies (Postman, Supabase, Vapi); percentages are coarse and not statistically generalizable.",
+        "Leadership roles and public contact emails change over time; records reflect public pages observed on verified_date.",
+        "Target audience matching uses normalized keyword overlap because free-text phrasing varies across valid answers.",
+        "Overview quality uses a transparent structural rubric rather than a fabricated numeric accuracy score."
+    ]
+}
