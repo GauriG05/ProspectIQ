@@ -7,6 +7,16 @@ ProspectIQ accepts one or more company domains, autonomously crawls and discover
 
 ---
 
+## 🎥 Project Demonstration
+
+Watch the complete ProspectIQ walkthrough:
+
+[▶️ Watch ProspectIQ Demo on Loom](https://www.loom.com/share/72b53bd6c4ce427ea2e9788a48fea4da)
+
+A short demonstration covering the project architecture, autonomous crawling, LLM-based extraction, evidence verification, actual generated outputs, and testing.
+
+---
+
 ## Problem Statement
 
 Manual B2B account research requires visiting multiple pages per company, identifying decision-makers across fragmented sources, locating valid public business contact emails, and cross-checking claims against primary evidence. Naive LLM scrapers often hallucinate executive titles, expand abbreviated names without proof, mix unverified directory entries with official sources, or crash when a single page fails.
