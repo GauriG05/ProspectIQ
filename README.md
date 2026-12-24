@@ -139,41 +139,58 @@ ProspectIQ/
 
 ---
 
-## Installation
+## Installation (Windows PowerShell)
 
-1. **Create and activate a virtual environment (Python 3.12):**
-   ```bash
-   python -m venv venv
-   # Windows PowerShell
-   .\venv\Scripts\Activate.ps1
-   # macOS / Linux
-   source venv/bin/activate
+1. **Clone the repository:**
+   ```powershell
+   git clone https://github.com/GauriG05/ProspectIQ.git
+   cd ProspectIQ
    ```
-2. **Install dependencies:**
-   ```bash
+2. **Create and activate a virtual environment (Python 3.12+):**
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+   *(On macOS/Linux: `source venv/bin/activate`)*
+3. **Install runtime and development dependencies:**
+   ```powershell
    pip install -r requirements.txt
    ```
-3. **Install Playwright Chromium browser:**
-   ```bash
+4. **Install Playwright Chromium browser:**
+   ```powershell
    playwright install chromium
    ```
+5. **Configure environment variables:**
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Then edit `.env` with your real `GROQ_API_KEY` and `TAVILY_API_KEY`.
 
 ---
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` and fill in your credentials (never commit `.env`):
+Copy `.env.example` to `.env` (never commit `.env`):
 
 ```env
-# Required
+# Required API keys
 GROQ_API_KEY=your_groq_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
 
-# Optional pricing configuration (USD per 1,000,000 tokens)
-# Leave unset to output null for estimated_cost_usd
-# GROQ_INPUT_COST_PER_1M_TOKENS=
-# GROQ_OUTPUT_COST_PER_1M_TOKENS=
+# Optional: configurable LLM token pricing (USD per 1,000,000 tokens)
+# Leave unset to emit null for estimated_cost_usd
+# Legacy fallback names GROQ_INPUT_COST_PER_1M_TOKENS / GROQ_OUTPUT_COST_PER_1M_TOKENS
+# are also supported when the LLM_* variables are unset.
+# LLM_INPUT_COST_PER_1M_TOKENS=
+# LLM_OUTPUT_COST_PER_1M_TOKENS=
 ```
+
+| Variable | Required | Purpose |
+| --- | :---: | --- |
+| `GROQ_API_KEY` | Yes | Groq API key for structured extraction and leadership verification |
+| `TAVILY_API_KEY` | Yes | Tavily Search API key for public web enrichment |
+| `LLM_INPUT_COST_PER_1M_TOKENS` | No | Optional input token price (USD / 1M tokens) for estimated cost |
+| `LLM_OUTPUT_COST_PER_1M_TOKENS` | No | Optional output token price (USD / 1M tokens) for estimated cost |
 
 ---
 
@@ -384,25 +401,56 @@ Additional safeguards:
 
 ## Token Usage & Cost Tracking
 
-`src/utils/usage.py` records the actual `prompt_tokens`, `completion_tokens`, and `total_tokens` returned by Groq for each call (`company_extraction` and `leadership_verification`).
+`src/utils/usage.py` records **actual** token usage returned by the LLM provider (`extract_api_usage()`), never fabricating counts from character length when usage metadata is missing (`usage_available: false`).
 
-- Token counts are never fabricated.
-- `estimated_cost_usd` is `null` by default because pricing varies by plan and changes over time.
-- To enable cost estimation, set `GROQ_INPUT_COST_PER_1M_TOKENS` and `GROQ_OUTPUT_COST_PER_1M_TOKENS` in `.env` (USD per 1M tokens).
+### Per-call & Per-company Tracking
+Each LLM call records `stage`, `provider`, `model`, `domain`, `timestamp_utc`, `input_tokens`, `output_tokens`, `prompt_tokens`, `completion_tokens`, `total_tokens`, `usage_available`, and `estimated_cost_usd`.
+
+Each company `usage` summary exposes both legacy and explicit accounting keys:
+- `prompt_tokens`, `completion_tokens` (backward-compatible aliases)
+- `total_input_tokens`, `total_output_tokens`, `total_tokens`
+- `llm_calls`, `provider`, `domain`
+- `usage_available`, `pricing_configured`, `cost_is_estimate`
+- `estimated_cost_usd` (`null` if pricing is unset/invalid or usage metadata is unavailable)
+- `calls` (per-call breakdown)
+
+### Batch-level Summary
+`aggregate_batch_usage()` (called by `test_batch.py`) computes `usage_summary` across processed companies:
+- `companies_processed`, `total_llm_calls`
+- `total_input_tokens`, `total_output_tokens`, `total_tokens`
+- `usage_available`, `cost_is_estimate`
+- `estimated_cost_usd` (sum across companies, or `null` if pricing is incomplete for any company with calls)
+
+### Configurable Cost Formula
+Prices are read from environment variables (never hardcoded):
+```text
+input_cost  = (input_tokens  / 1,000,000) * LLM_INPUT_COST_PER_1M_TOKENS
+output_cost = (output_tokens / 1,000,000) * LLM_OUTPUT_COST_PER_1M_TOKENS
+estimated_cost_usd = input_cost + output_cost
+```
+Legacy fallback names (`GROQ_INPUT_COST_PER_1M_TOKENS`, `GROQ_OUTPUT_COST_PER_1M_TOKENS`) are also checked if `LLM_*` variables are unset. Invalid values (non-numeric, negative, `NaN`, `inf`) safely yield `null`. Zero rates (`0.0`) cleanly yield `0.0`.
+
+CSV exports include: `prompt_tokens`, `completion_tokens`, `total_tokens`, `estimated_cost_usd`, `llm_calls`, `total_input_tokens`, `total_output_tokens`, `usage_available`, and `cost_is_estimate`.
 
 ---
 
-## Testing
+## Testing & Code Quality
 
-### Unit tests (offline, deterministic)
-```bash
-pytest
+### Offline unit tests (deterministic, no API keys required)
+```powershell
+python -m pytest -v
 ```
-Runs 44 unit tests covering browser error handling/retries, URL discovery, content cleanup & email filtering, LLM extraction & usage tracking, evidence-tier verification, confidence scoring, exporters, and orchestrator resilience. Live integration tests are deselected by default via `pytest.ini`.
+Live integration tests (`tests/test_integration.py`) are deselected by default via `pytest.ini` (`addopts = -v -m "not integration"`).
 
 ### Live integration tests (requires network & API keys)
-```bash
-pytest -m integration
+```powershell
+python -m pytest -m integration
+```
+
+### Linting & compilation checks
+```powershell
+ruff check src evaluation tests
+python -m compileall -q src evaluation tests
 ```
 
 ---
@@ -557,23 +605,67 @@ All existing v1 keys remain unchanged. V2 adds:
 }
 ```
 
-CSV exports append matching trailing columns: `claim_evidence_count`, `verified_claims_count`, `unverified_claims_count`, `claim_evidence`, `agent_pages_selected`, `agent_stop_reason`, and `evaluation_status`.
+CSV exports append matching trailing columns: `claim_evidence_count`, `verified_claims_count`, `unverified_claims_count`, `claim_evidence`, `agent_pages_selected`, `agent_stop_reason`, `evaluation_status`, `llm_calls`, `total_input_tokens`, `total_output_tokens`, `usage_available`, and `cost_is_estimate`.
 
 ## 7. V2 Testing
 
-```bash
-# All offline unit tests (63 tests: v1 + v2 claims, adaptive crawler, evaluation, CI/Docker)
-pytest -v
+```powershell
+# All offline unit tests (v1 + v2 claims, adaptive crawler, evaluation, usage/cost, CI/Docker)
+python -m pytest -v
 
 # Live three-domain integration tests (requires network & API keys)
-pytest -m integration
+python -m pytest -m integration
+
+# Lint and compile checks
+ruff check src evaluation tests
+python -m compileall -q src evaluation tests
 ```
 
 ## 8. V2 Known Limitations
 
-- Adaptive crawling uses fast deterministic heuristics (zero extra LLM calls inside the crawl loop), so subtle semantic signals may still require Tavily enrichment.
-- Claim verification performs exact normalized substring matching for excerpts and conservative token overlap for synthesized fields (`industry`, `target_audience`, `company_overview`).
-- Docker build/run was validated statically because Docker is unavailable on the local Windows host.
-- `ruff` is executed in GitHub Actions CI and was not installed in the local virtual environment.
-- Live v2 end-to-end runs with `claim_evidence` + `agent_trace` populated in `output/` have not yet been executed in this upgrade turn (existing `output/` retains the verified v1 baseline outputs used for the measured baseline evaluation above).
+- **Adaptive crawling stopping tradeoff:** Heuristic early stopping reduced `supabase.com` to 2 pages (`-26.6%` tokens) but skipped `/company`; on `postman.com`, the `company` keyword boosted localized `/jp/company/*` and `/careers/open-positions` pages ahead of `/company/about-postman`.
+- **Verbatim excerpt recall variance:** Strict verbatim excerpt checks pushed live v2 `leadership_precision` to `1.0` (`unsupported_claim_rate: 0.0`, `evidence_verification_rate: 0.8684`), while LLM paraphrasing lowered `leadership_recall` to `0.3333` in that live run (`v1-baseline`: `0.7778`).
+- **Third-party email leakage:** In the live v2 run, `support@livit.it.com` appeared on a crawled/Tavily Supabase page and was extracted into `contact_points` because email-domain ownership was not enforced strictly against the company domain.
+- **Dynamic / inaccessible content & bot protection:** Anti-bot challenges (Cloudflare/CAPTCHA/WAF) and JS-obfuscated emails cannot be bypassed or reliably extracted.
+- **Groq rate limits:** The `openai/gpt-oss-120b` on-demand tier enforces an 8,000 TPM cap; website content is capped at `18,000` characters per company to avoid HTTP `413` errors.
+- **Missing API pricing configuration:** `estimated_cost_usd` is `null` unless `LLM_INPUT_COST_PER_1M_TOKENS` and `LLM_OUTPUT_COST_PER_1M_TOKENS` (or legacy `GROQ_*` aliases) are configured in `.env`.
+- **Docker runtime validation:** `docker` is unavailable on the local Windows host, so `Dockerfile` and `.dockerignore` were validated statically only.
+- **External evaluation scope:** Gold dataset covers 3 companies (`postman.com`, `supabase.com`, `vapi.ai`), and `ruff` is now installed locally and passes with `pyproject.toml`.
+
+## 9. Illustrative Sample Usage Block
+
+*(Illustrative example values — actual token counts and costs depend on the crawled site and configured pricing env vars.)*
+
+```json
+"usage": {
+    "provider": "groq",
+    "domain": "example.com",
+    "prompt_tokens": 6000,
+    "completion_tokens": 1500,
+    "total_input_tokens": 6000,
+    "total_output_tokens": 1500,
+    "total_tokens": 7500,
+    "llm_calls": 2,
+    "usage_available": true,
+    "pricing_configured": true,
+    "cost_is_estimate": true,
+    "estimated_cost_usd": 0.009,
+    "calls": [
+        {
+            "stage": "company_extraction",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "domain": "example.com",
+            "timestamp_utc": "2026-12-24T00:00:00+00:00",
+            "input_tokens": 4000,
+            "output_tokens": 1000,
+            "prompt_tokens": 4000,
+            "completion_tokens": 1000,
+            "total_tokens": 5000,
+            "usage_available": true,
+            "estimated_cost_usd": 0.006
+        }
+    ]
+}
+```
 

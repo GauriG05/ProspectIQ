@@ -8,4 +8,5 @@ tenacity
 tavily-python
 httpx
 pytest
+ruff
 tiktoken

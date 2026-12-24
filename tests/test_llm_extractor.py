@@ -58,7 +58,12 @@ def test_extract_company_intelligence_valid_with_usage():
     assert company.leadership[0].evidence_tier == "HIGH"
     assert company.leadership[0].verification_status == "verified"
     assert company.contact_points == ["info@acme.com"]
-    assert usage == {"prompt_tokens": 150, "completion_tokens": 90, "total_tokens": 240}
+    assert usage == {
+        "prompt_tokens": 150,
+        "completion_tokens": 90,
+        "total_tokens": 240,
+        "usage_available": True,
+    }
 
 
 def test_extract_company_intelligence_drops_ungrounded_leader_and_email():

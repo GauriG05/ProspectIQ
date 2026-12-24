@@ -82,11 +82,10 @@ async def enrich_company(
     9. Calculate final field-completeness-based confidence score.
     10. Export JSON and CSV outputs with usage tracking, crawl summary, and agent trace.
     """
-    usage_tracker = UsageTracker()
-
     try:
         # Step 1: Normalize and validate input domain
         normalized_domain, homepage_url = normalize_domain(domain)
+        usage_tracker = UsageTracker(domain=normalized_domain, provider="groq")
         logger.info(f"Starting company enrichment: {homepage_url}")
 
         # Step 2: Crawl homepage
@@ -195,6 +194,8 @@ async def enrich_company(
             stage="company_extraction",
             usage=extraction_usage,
             model=EXTRACTION_MODEL_NAME,
+            provider="groq",
+            domain=normalized_domain,
         )
 
         company_data = company.model_dump(mode="json")
@@ -232,11 +233,16 @@ async def enrich_company(
 
             enrichment_meta = enriched_payload.pop("web_enrichment", {}) or {}
             enrichment_usage = enrichment_meta.pop("usage", None)
-            if enrichment_usage and enrichment_usage.get("total_tokens", 0) > 0:
+            if enrichment_usage and (
+                enrichment_usage.get("llm_called", False)
+                or enrichment_usage.get("total_tokens", 0) > 0
+            ):
                 usage_tracker.record(
                     stage="leadership_verification",
                     usage=enrichment_usage,
                     model=ENRICHMENT_MODEL_NAME,
+                    provider="groq",
+                    domain=normalized_domain,
                 )
 
             company_data = enriched_payload

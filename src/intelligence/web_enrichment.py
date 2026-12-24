@@ -27,6 +27,7 @@ from src.models.company import (
     is_valid_linkedin_profile_url,
 )
 from src.search.tavily_search import search_company_web
+from src.utils.usage import extract_api_usage
 
 logger = logging.getLogger(__name__)
 
@@ -583,21 +584,9 @@ def assess_leader_evidence(
     return _reject("Weak or unclear third-party source evidence.")
 
 
-def _extract_usage_from_response(response: Any) -> dict[str, int]:
+def _extract_usage_from_response(response: Any) -> dict[str, Any]:
     """Extract actual token counts from an OpenAI-compatible response object."""
-    usage = getattr(response, "usage", None)
-    if not usage:
-        return {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
-
-    prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0)
-    completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0)
-    total_tokens = int(getattr(usage, "total_tokens", 0) or 0)
-
-    return {
-        "prompt_tokens": prompt_tokens,
-        "completion_tokens": completion_tokens,
-        "total_tokens": total_tokens,
-    }
+    return extract_api_usage(response)
 
 
 def _deduplicate_leaders(leaders: list[dict]) -> list[dict]:
@@ -732,7 +721,13 @@ def verify_leadership_with_llm(
         "verified": [],
         "unverified": [],
         "rejected_count": 0,
-        "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+        "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "usage_available": False,
+            "llm_called": False,
+        },
     }
 
     if not search_results:
@@ -811,12 +806,18 @@ SEARCH EVIDENCE:
 {json.dumps(evidence_payload, ensure_ascii=False, indent=2)}
 """
 
-    usage_summary = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+    usage_summary: dict[str, Any] = {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "usage_available": False,
+        "llm_called": False,
+    }
 
     try:
         logger.info(f"Starting leadership extraction for {company_name}")
         response = _call_leadership_llm(prompt)
-        usage_summary = _extract_usage_from_response(response)
+        usage_summary = {**_extract_usage_from_response(response), "llm_called": True}
 
         raw_output = response.choices[0].message.content
         if not raw_output:

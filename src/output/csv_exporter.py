@@ -37,6 +37,11 @@ CSV_FIELDNAMES = [
     "agent_pages_selected",
     "agent_stop_reason",
     "evaluation_status",
+    "llm_calls",
+    "total_input_tokens",
+    "total_output_tokens",
+    "usage_available",
+    "cost_is_estimate",
 ]
 
 
@@ -113,6 +118,11 @@ def _build_csv_row(data: dict, domain: str = "") -> dict:
         "agent_pages_selected": agent_trace.get("pages_selected", 0),
         "agent_stop_reason": agent_trace.get("stop_reason", ""),
         "evaluation_status": evaluation.get("status", "not_run"),
+        "llm_calls": usage.get("llm_calls", len(usage.get("calls") or [])),
+        "total_input_tokens": usage.get("total_input_tokens", usage.get("prompt_tokens", 0)),
+        "total_output_tokens": usage.get("total_output_tokens", usage.get("completion_tokens", 0)),
+        "usage_available": usage.get("usage_available", True),
+        "cost_is_estimate": usage.get("cost_is_estimate", True),
     }
 
 
